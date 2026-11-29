@@ -1,73 +1,39 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { ArrowUp } from "lucide-react";
+import React from "react";
 import InstagramIcon from "@/components/InstagramIcon";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { siteData, getWhatsAppUrl } from "@/data/siteData";
 
 export default function FloatingSocialButtons() {
-  const [showScrollTop, setShowScrollTop] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 400) {
-        setShowScrollTop(true);
-      } else {
-        setShowScrollTop(false);
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
   return (
-    <div className="fixed bottom-6 right-5 z-40 flex flex-col items-center gap-3">
-      {/* Scroll to Top Button */}
-      {showScrollTop && (
-        <button
-          onClick={scrollToTop}
-          className="flex h-10 w-10 items-center justify-center rounded-full bg-white/95 border border-brand-green-subtle text-brand-green shadow-lg backdrop-blur-md transition-all hover:bg-brand-green hover:text-white"
-          aria-label="Scroll to top of page"
-        >
-          <ArrowUp className="h-4 w-4" />
-        </button>
-      )}
-
-      {/* Instagram Button with Official Brand Gradient */}
+    <div className="fixed bottom-20 lg:bottom-7 right-3.5 sm:right-5 z-30 flex flex-col items-center gap-2">
+      {/* Instagram Floating Button */}
       <a
         href={siteData.brand.instagram}
         target="_blank"
         rel="noopener noreferrer"
-        className="group relative flex h-12 w-12 items-center justify-center rounded-full bg-instagram-gradient text-white shadow-xl transition-all duration-300 hover:scale-110"
-        aria-label="Visit Parudeesa on Instagram"
+        aria-label="Follow Parudeesa on Instagram"
+        className="group relative flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-instagram-gradient text-white shadow-lg transition-transform duration-300 hover:scale-105"
       >
-        <InstagramIcon className="h-5 w-5 transition-transform duration-300 group-hover:scale-105" />
-
-        {/* Hover Tooltip */}
-        <span className="absolute right-14 whitespace-nowrap rounded-lg bg-black px-3 py-1.5 text-xs font-medium text-white opacity-0 shadow-lg pointer-events-none transition-opacity duration-300 group-hover:opacity-100 border border-white/20">
+        <InstagramIcon className="h-4 w-4 sm:h-5 sm:w-5" />
+        <span className="hidden sm:block absolute right-12 scale-0 rounded-lg bg-[#1e3f40] px-2.5 py-1 text-[11px] font-medium text-white shadow-md transition-transform duration-200 group-hover:scale-100 whitespace-nowrap pointer-events-none">
           Instagram
         </span>
       </a>
 
-      {/* WhatsApp Button with Official WhatsApp Green */}
+      {/* WhatsApp Floating Button */}
       <a
         href={getWhatsAppUrl()}
         target="_blank"
         rel="noopener noreferrer"
-        className="group relative flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-xl transition-all duration-300 hover:scale-110"
-        aria-label="Enquire via WhatsApp"
+        aria-label="Enquire on WhatsApp"
+        className="group relative flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-[#25D366] text-white shadow-xl transition-transform duration-300 hover:scale-105"
       >
-        <WhatsAppIcon className="h-6 w-6 transition-transform duration-300 group-hover:scale-105" />
-
-        {/* Hover Tooltip */}
-        <span className="absolute right-14 whitespace-nowrap rounded-lg bg-black px-3 py-1.5 text-xs font-medium text-white opacity-0 shadow-lg pointer-events-none transition-opacity duration-300 group-hover:opacity-100 border border-white/20">
-          Enquire on WhatsApp
+        <span className="absolute inset-0 rounded-xl bg-[#25D366] animate-ping opacity-25 pointer-events-none" />
+        <WhatsAppIcon className="relative z-10 h-4 w-4 sm:h-5 sm:w-5" />
+        <span className="hidden sm:block absolute right-12 scale-0 rounded-lg bg-[#1e3f40] px-2.5 py-1 text-[11px] font-medium text-white shadow-md transition-transform duration-200 group-hover:scale-100 whitespace-nowrap pointer-events-none">
+          WhatsApp
         </span>
       </a>
     </div>

@@ -1,168 +1,302 @@
 "use client";
 
 import React, { useRef } from "react";
-import { Star, Quote, ChevronLeft, ChevronRight } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { Star, Play, ChevronLeft, ChevronRight, MapPin, Heart } from "lucide-react";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, Pagination } from "swiper/modules";
+import { Autoplay } from "swiper/modules";
 import "swiper/css";
-import "swiper/css/pagination";
-
-import { siteData } from "@/data/siteData";
+import { siteData, openBookingModal } from "@/data/siteData";
 
 export default function Testimonials() {
-  const { label, heading, description, items } = siteData.testimonials;
-  const swiperRef = useRef<any>(null);
+  const { label, heading, storyCards, items, hospitality } =
+    siteData.testimonials;
+  const { stayDetails, brand } = siteData;
+  const swiperRef = useRef<{ slidePrev: () => void; slideNext: () => void } | null>(
+    null
+  );
 
   return (
     <section
       id="testimonials"
-      className="relative bg-white   lg:pt-20 overflow-hidden"
+      className="relative bg-[#fefff2] pt-16 sm:pt-24 pb-16 sm:pb-20 overflow-hidden border-t border-[#dbdcd3]/70"
     >
-      <div className="container mx-auto px-3 sm:px-6 lg:px-12 relative z-10">
-        {/* Section Header with Top-Right Next/Prev Arrows */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12 sm:mb-16">
-          <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2.5 mb-3">
-              <span className="h-0.5 w-7 bg-brand-green" />
-              <span className="text-xs uppercase tracking-[0.25em] font-bold text-brand-green">
+      <div className="container mx-auto px-4 sm:px-8 lg:px-12 relative z-10">
+        {/* TOP ROW: Left Moments + Reviews & Right Dark Green Rating Card */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+          {/* Left Column (8 cols) */}
+          <div className="lg:col-span-8 flex flex-col justify-between">
+            <div>
+              <p
+                data-aos="fade-up"
+                className="font-display text-xs sm:text-sm uppercase tracking-[0.22em] text-[#245748] text-center lg:text-left"
+              >
                 {label}
-              </span>
-            </div>
+              </p>
+              <h2
+                data-aos="fade-up"
+                className="font-display text-2xl sm:text-3xl lg:text-[2rem] uppercase tracking-wide text-[#245748] leading-tight text-center lg:text-left mt-1 mb-6"
+              >
+                {heading}
+              </h2>
 
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-charcoal font-normal leading-[1.15] mb-3">
-              {heading}
-            </h2>
+              {/* 2 Story Preview Cards with Pulsing Ring */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                {storyCards.map((card, idx) => (
+                  <Link
+                    key={card.id}
+                    href="/gallery"
+                    data-aos="fade-up"
+                    data-aos-delay={idx * 100}
+                    className={`group relative block aspect-[16/10] overflow-hidden bg-[#101c1b] shadow-lg ${
+                      idx === 0
+                        ? "rounded-tr-[18px] rounded-bl-[4px]"
+                        : "rounded-bl-[18px] rounded-tr-[4px]"
+                    }`}
+                  >
+                    <Image
+                      src={card.image}
+                      alt={card.alt}
+                      fill
+                      className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                      sizes="(max-width: 640px) 100vw, 32vw"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
 
-            <p className="text-sm sm:text-base text-charcoal-muted leading-relaxed font-light">
-              {description}
-            </p>
-          </div>
-
-          {/* Top-Right Next & Previous Controls */}
-          <div className="hidden md:flex items-center gap-3 shrink-0 self-start sm:self-end">
-            <button
-              onClick={() => swiperRef.current?.slidePrev()}
-              className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-green-soft text-brand-green hover:bg-brand-green hover:text-white transition-all duration-300 shadow-xs hover:shadow-md cursor-pointer select-none"
-              aria-label="Previous Testimonial"
-            >
-              <ChevronLeft className="h-5 w-5" />
-            </button>
-            <button
-              onClick={() => swiperRef.current?.slideNext()}
-              className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-green-soft text-brand-green hover:bg-brand-green hover:text-white transition-all duration-300 shadow-xs hover:shadow-md cursor-pointer select-none"
-              aria-label="Next Testimonial"
-            >
-              <ChevronRight className="h-5 w-5" />
-            </button>
-          </div>
-        </div>
-
-        {/* 4 Testimonials Swiper Slider (Fixed Height & Brand Green Background) */}
-        <div className="relative">
-          <Swiper
-            onBeforeInit={(swiper) => {
-              swiperRef.current = swiper;
-            }}
-            modules={[Autoplay, Pagination]}
-            loop={true}
-            speed={800}
-            autoplay={{
-              delay: 4500,
-              disableOnInteraction: false,
-              pauseOnMouseEnter: true,
-            }}
-            pagination={{
-              el: ".testimonials-pagination",
-              clickable: true,
-            }}
-            spaceBetween={20}
-            slidesPerView={1.2}
-            breakpoints={{
-              640: {
-                slidesPerView: 1.2,
-                spaceBetween: 20,
-              },
-              768: {
-                slidesPerView: 2,
-                spaceBetween: 24,
-              },
-              1024: {
-                slidesPerView: 2.2,
-                spaceBetween: 28,
-              },
-              1280: {
-                slidesPerView: 3,
-                spaceBetween: 28,
-              },
-            }}
-            className="w-full !pb-14"
-          >
-            {items.map((item) => (
-              <SwiperSlide key={item.id} className="h-auto">
-                <div className="h-[340px] sm:h-[350px] flex flex-col justify-between rounded-2xl bg-gradient-to-br from-[#1E7B4C] to-[#14532D] text-white p-6 sm:p-8 transition-all duration-300 shadow-lg hover:shadow-2xl">
-                  <div>
-                    {/* Stars & Subtle Quote Icon */}
-                    <div className="flex items-center justify-between mb-4">
-                      <div className="flex items-center gap-1 text-amber-300">
-                        {Array.from({ length: item.rating }).map((_, i) => (
-                          <Star key={i} className="h-4 w-4 fill-amber-300 text-amber-300" />
-                        ))}
-                      </div>
-                      <Quote className="h-6 w-6 text-white/20" />
+                    <div className="rs-video absolute inset-0 flex items-center justify-center">
+                      <span className="video-pulse-ring text-[#245748]">
+                        <Play className="h-5 w-5 fill-[#245748] ml-0.5" />
+                      </span>
                     </div>
 
-                    {/* Review Title */}
-                    <h3 className="font-serif text-lg sm:text-xl font-normal text-white leading-snug mb-3 line-clamp-1">
-                      “{item.title}”
-                    </h3>
-
-                    {/* Review Paragraph (Fixed Line Clamp 4) */}
-                    <p className="line-clamp-4 text-xs sm:text-sm text-white/85 leading-relaxed font-light">
-                      {item.review}
-                    </p>
-                  </div>
-
-                  {/* Guest Identity & Villa Context */}
-                  <div className="pt-4 border-t border-white/15 flex items-center gap-3.5">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-brand-green font-serif font-bold text-sm shadow-xs">
-                      {item.name.charAt(0)}
-                    </div>
-                    <div>
-                      <h4 className="text-sm font-semibold text-white leading-tight">
-                        {item.name}
-                      </h4>
-                      <p className="text-[11px] text-white/70 font-light mt-0.5">
-                        {item.city} • <span className="text-emerald-300 font-medium">{item.villa}</span>
+                    <div className="absolute bottom-3.5 left-4 right-4 text-white">
+                      <span className="text-[10px] uppercase tracking-[0.2em] text-[#eaf4e5]">
+                        {card.tag}
+                      </span>
+                      <p className="font-display text-base sm:text-lg leading-snug">
+                        {card.title}
                       </p>
                     </div>
-                  </div>
-                </div>
-              </SwiperSlide>
-            ))}
-          </Swiper>
+                  </Link>
+                ))}
+              </div>
+            </div>
 
-          {/* Bottom Pagination Indicators */}
-          <div className="testimonials-pagination flex justify-center gap-2 mt-4"></div>
+            {/* Guest Written Testimonials Slider */}
+            <div data-aos="fade-up" className="relative">
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="font-display text-lg sm:text-xl uppercase tracking-wider text-[#1e3f40]">
+                  Guest Reviews
+                </h3>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => swiperRef.current?.slidePrev()}
+                    aria-label="Previous review"
+                    className="flex h-8 w-8 items-center justify-center rounded-full border border-[#dbdcd3] bg-white text-[#1e3f40] hover:bg-[#1e3f40] hover:text-white transition-colors cursor-pointer"
+                  >
+                    <ChevronLeft className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => swiperRef.current?.slideNext()}
+                    aria-label="Next review"
+                    className="flex h-8 w-8 items-center justify-center rounded-full border border-[#dbdcd3] bg-white text-[#1e3f40] hover:bg-[#1e3f40] hover:text-white transition-colors cursor-pointer"
+                  >
+                    <ChevronRight className="h-4 w-4" />
+                  </button>
+                </div>
+              </div>
+
+              <Swiper
+                onBeforeInit={(swiper) => {
+                  swiperRef.current = swiper;
+                }}
+                modules={[Autoplay]}
+                loop={true}
+                speed={700}
+                autoplay={{
+                  delay: 4200,
+                  disableOnInteraction: false,
+                  pauseOnMouseEnter: true,
+                }}
+                spaceBetween={18}
+                slidesPerView={1}
+                breakpoints={{
+                  640: { slidesPerView: 2, spaceBetween: 18 },
+                }}
+              >
+                {items.map((rev) => (
+                  <SwiperSlide key={rev.id} className="h-auto">
+                    <div className="h-full rounded-2xl border border-[#dbdcd3] bg-white p-5 flex flex-col justify-between shadow-sm">
+                      <div>
+                        <div className="flex items-center gap-1 text-amber-500 mb-2.5">
+                          {[...Array(rev.rating)].map((_, i) => (
+                            <Star key={i} className="h-3.5 w-3.5 fill-amber-400" />
+                          ))}
+                        </div>
+                        <h4 className="font-display text-base sm:text-lg text-[#1e3f40] leading-snug mb-2">
+                          &ldquo;{rev.title}&rdquo;
+                        </h4>
+                        <p className="text-xs text-[#212121]/80 leading-relaxed mb-4">
+                          {rev.review}
+                        </p>
+                      </div>
+
+                      <div className="pt-3 border-t border-[#dbdcd3]/60 flex items-center justify-between gap-2">
+                        <div>
+                          <p className="text-xs font-semibold text-[#1e3f40]">
+                            {rev.name}
+                          </p>
+                          <p className="text-[10.5px] text-[#524a3a]">
+                            {rev.city}
+                          </p>
+                        </div>
+                        <span className="text-[10px] font-medium uppercase tracking-wider text-[#245748] bg-[#eaf4e5] px-2.5 py-1 rounded-full">
+                          {rev.villa}
+                        </span>
+                      </div>
+                    </div>
+                  </SwiperSlide>
+                ))}
+              </Swiper>
+            </div>
+          </div>
+
+          {/* Right Column (4 cols): Dark Forest Gradient Box */}
+          <div className="lg:col-span-4 flex flex-col">
+            <h3
+              data-aos="fade-up"
+              className="font-display text-xl sm:text-2xl uppercase tracking-wider text-[#245748] text-center mb-4"
+            >
+              Read Reviews
+            </h3>
+
+            <div
+              data-aos="fade-left"
+              className="flex-1 bg-forest-gradient rounded-[20px] p-7 text-white flex flex-col justify-between shadow-2xl"
+            >
+              {/* Top: Google Maps Rating Block */}
+              <div className="text-center py-4">
+                <span className="inline-block text-[10px] uppercase tracking-[0.22em] text-[#eaf4e5]/85 mb-2">
+                  Verified Location
+                </span>
+                <div className="flex items-center justify-center gap-1 text-amber-400 mb-2">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="h-4 w-4 fill-amber-400" />
+                  ))}
+                </div>
+                <p className="font-display text-3xl uppercase tracking-wide">
+                  Parudeesa
+                </p>
+                <p className="text-xs text-white/80 mt-1">
+                  Vaduvanchal, Wayanad, Kerala
+                </p>
+
+                <a
+                  href={brand.googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-white text-[#1e3f40] hover:bg-[#eaf4e5] px-4 py-2 text-[11px] font-semibold uppercase tracking-wider transition-colors shadow-md"
+                >
+                  <MapPin className="h-3.5 w-3.5" />
+                  <span>View on Google Maps</span>
+                </a>
+              </div>
+
+              <div className="my-2 border-t border-dashed border-white/25" />
+
+              {/* Bottom: Couple Friendly & Rate Highlight */}
+              <div className="text-center py-4">
+                <div className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-[10px] uppercase tracking-[0.18em] text-[#eaf4e5] mb-3">
+                  <Heart className="h-3 w-3 fill-[#eaf4e5]" />
+                  <span>{stayDetails.propertyBadge}</span>
+                </div>
+                <p className="font-display text-3xl font-semibold">
+                  {stayDetails.rateAmount}{" "}
+                  <span className="text-sm font-normal text-white/80">
+                    / Night
+                  </span>
+                </p>
+                <p className="text-xs text-white/80 mt-1">
+                  {stayDetails.rateBasis}
+                </p>
+
+                <button
+                  type="button"
+                  onClick={() => openBookingModal()}
+                  className="mt-4 inline-flex items-center justify-center rounded-full border border-white/35 hover:bg-white hover:text-[#1e3f40] px-5 py-2 text-[11px] font-display uppercase tracking-[0.2em] transition-colors cursor-pointer"
+                >
+                  Check Availability
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* BOTTOM ROW: Hospitality & Circular Check-In/Check-Out Info Box */}
+        <div className="mt-16 sm:mt-20 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          {/* Left Dining / Suite Photo + Overlapping Copy + Circular Info Box */}
+          <div
+            data-aos="fade-right"
+            className="lg:col-span-8 flex flex-col sm:flex-row items-center relative"
+          >
+            <div className="w-full sm:w-[64%] relative aspect-[4/5] sm:aspect-[4/4] rounded-2xl overflow-hidden shadow-xl">
+              <Image
+                src={hospitality.image}
+                alt={hospitality.alt}
+                fill
+                className="object-cover object-center"
+                sizes="(max-width: 768px) 100vw, 45vw"
+              />
+            </div>
+
+            <div className="w-full sm:w-[46%] sm:-ml-12 mt-6 sm:mt-0 relative z-10 flex flex-col items-center sm:items-end">
+              <div className="rounded-2xl bg-[#fefff2]/95 border border-[#dbdcd3] p-5 shadow-md mb-5 text-center sm:text-left">
+                <p className="text-xs sm:text-sm text-[#212121]/85 leading-relaxed">
+                  {hospitality.photoCaption}
+                </p>
+              </div>
+
+              {/* Circular White Info Box */}
+              <div className="w-[235px] h-[235px] sm:w-[260px] sm:h-[260px] rounded-full bg-white shadow-[0_6px_24px_rgba(30,63,64,0.16)] border border-[#dbdcd3]/70 flex flex-col items-center justify-center text-center p-6">
+                <p className="font-display text-lg sm:text-xl uppercase tracking-wider text-[#1e3f40]">
+                  CHECK-IN
+                </p>
+                <p className="text-base sm:text-lg font-medium text-[#245748] mt-0.5">
+                  {stayDetails.checkIn}
+                </p>
+
+                <span className="w-[1px] h-4 bg-[#1e3f40] my-2.5" />
+
+                <p className="font-display text-lg sm:text-xl uppercase tracking-wider text-[#1e3f40]">
+                  CHECK-OUT
+                </p>
+                <p className="text-base sm:text-lg font-medium text-[#245748] mt-0.5">
+                  {stayDetails.checkOut}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Hospitality Story */}
+          <div
+            data-aos="fade-left"
+            className="lg:col-span-4 text-center lg:text-left"
+          >
+            <p className="font-display text-sm uppercase tracking-[0.2em] text-[#1e3f40]">
+              {hospitality.badge}
+            </p>
+            <h3 className="font-display text-2xl sm:text-3xl uppercase tracking-wide text-[#1e3f40] mt-1 mb-4">
+              {hospitality.heading}
+            </h3>
+            <p className="text-xs sm:text-sm text-[#212121]/85 leading-relaxed">
+              {hospitality.description}
+            </p>
+          </div>
         </div>
       </div>
-
-      {/* Pagination Dot Styling in Brand Green */}
-      <style>{`
-        .testimonials-pagination .swiper-pagination-bullet { 
-          width: 24px !important; 
-          height: 3px !important; 
-          background: #111827 !important; 
-          border-radius: 9999px !important; 
-          opacity: 0.18; 
-          transition: all 0.3s ease; 
-          cursor: pointer;
-        }
-        .testimonials-pagination .swiper-pagination-bullet-active { 
-          background: #1E7B4C !important; 
-          opacity: 1; 
-          width: 44px !important; 
-        }
-      `}</style>
     </section>
   );
 }

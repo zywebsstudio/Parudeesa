@@ -3,63 +3,127 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Phone, Mail, MapPin, ArrowRight } from "lucide-react";
+import { MapPin, Phone, Mail } from "lucide-react";
 import InstagramIcon from "@/components/InstagramIcon";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
-import { siteData, getWhatsAppUrl } from "@/data/siteData";
+import { siteData, getWhatsAppUrl, openBookingModal } from "@/data/siteData";
 
 export default function Footer() {
-  const { brand, navigation, footer } = siteData;
+  const { brand, footer, stayDetails, location } = siteData;
 
   return (
-    <footer className="bg-black text-white border-t border-brand-green-subtle/20 relative overflow-hidden">
-      {/* Top Main Footer Grid */}
-      <div className="container mx-auto px-3 sm:px-6 lg:px-12 pt-16 sm:pt-20 pb-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12">
-          {/* Column 1: Brand & Identity */}
-          <div className="lg:col-span-4 space-y-5">
-            {/* Self-contained Brand Logo */}
+    <footer
+      id="contact"
+      className="bg-[#fefff2] text-[#212121] border-t border-[#dbdcd3] overflow-hidden pb-20 lg:pb-0"
+    >
+      {/* Top Address & Contact Row */}
+      <div className="container mx-auto px-4 sm:px-8 lg:px-12">
+        <div className="py-10 sm:py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 items-start">
+          {/* Col 1: Logo & Short Tagline */}
+          <div className="lg:col-span-3 flex flex-col items-center lg:items-start text-center lg:text-left">
             <Link
-              href="#home"
-              className="inline-flex items-center gap-3 select-none"
-              aria-label="Parudeesa Home"
+              href="/"
+              className="inline-flex items-center gap-3 mb-3"
+              aria-label={brand.fullName}
             >
-              <div className="relative flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-md bg-white p-1 shadow-sm shrink-0">
+              <div className="h-14 w-14 rounded-xl bg-white border border-[#dbdcd3] p-1.5 flex items-center justify-center shadow-xs">
                 <Image
-                  src="/logo.png"
-                  alt="Parudeesa Logo"
+                  src={brand.logo}
+                  alt={brand.fullName}
                   width={48}
                   height={48}
                   className="h-full w-auto object-contain"
                 />
               </div>
-
-              <div className="flex flex-col text-left justify-center">
-                <span className="font-sans text-xl sm:text-2xl font-bold tracking-[0.05em] leading-tight text-white">
-                  Parudeesa
-                </span>
-                <div className="flex items-center gap-1.5 sm:gap-2 mt-0.5">
-                  <span className="h-[1px] w-2.5 sm:w-3.5 bg-emerald-400" />
-                  <span className="text-[7.5px] sm:text-[8px] tracking-[0.24em] uppercase font-bold text-white/90 whitespace-nowrap">
-                    Plantation Pool Villa
-                  </span>
-                  <span className="h-[1px] w-2.5 sm:w-3.5 bg-emerald-400" />
-                </div>
+              <div className="flex flex-col items-start text-left leading-none">
+                <Image
+                  src={brand.logoText}
+                  alt={brand.name}
+                  width={120}
+                  height={50}
+                  className="h-8 sm:h-9 w-auto object-contain logo-text-dark"
+                />
+                <p className="text-[9.5px] uppercase tracking-[0.18em] text-[#245748] mt-1">
+                  Plantation Pool Villa
+                </p>
               </div>
             </Link>
-
-            <p className="text-sm text-white/75 font-light leading-relaxed max-w-sm pt-2">
+            <p className="text-xs text-[#524a3a] leading-relaxed max-w-xs">
               {footer.description}
             </p>
+          </div>
 
-            {/* Social Icons with Official Brand Colors */}
-            <div className="flex items-center gap-3 pt-2">
+          {/* Col 2: Address & Google Maps */}
+          <div className="lg:col-span-3 flex flex-col items-center lg:items-start text-center lg:text-left">
+            <div className="flex items-start gap-3">
+              <span className="mt-0.5 text-[#1e3f40] shrink-0">
+                <MapPin className="h-5 w-5" />
+              </span>
+              <div className="text-xs sm:text-sm text-[#212121] leading-relaxed">
+                <p className="font-semibold text-[#1e3f40]">
+                  {location.address.line1}
+                </p>
+                <p>
+                  {location.address.locality}, {location.address.district}
+                </p>
+                <p>
+                  {location.address.state}, {location.address.country}
+                </p>
+                <a
+                  href={brand.googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block mt-1.5 text-xs font-semibold text-[#245748] underline hover:text-[#1e3f40]"
+                >
+                  Open Google Maps
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* Col 3: Reservations Phone & Check-in/Check-out */}
+          <div className="lg:col-span-3 space-y-4 flex flex-col items-center lg:items-start text-center lg:text-left">
+            <div>
+              <p className="font-display text-sm uppercase tracking-wider text-[#1e3f40] mb-1">
+                Reservations / Bookings
+              </p>
+              <a
+                href={`tel:${brand.phone.number}`}
+                className="inline-flex items-center gap-2.5 text-sm font-medium text-[#212121] hover:text-[#245748] transition-colors"
+              >
+                <Phone className="h-4 w-4 text-[#1e3f40]" />
+                <span>{brand.phone.display}</span>
+              </a>
+            </div>
+
+            <div>
+              <p className="font-display text-sm uppercase tracking-wider text-[#1e3f40] mb-0.5">
+                Check-In / Check-Out
+              </p>
+              <p className="text-xs sm:text-sm text-[#524a3a]">
+                {stayDetails.checkIn} / {stayDetails.checkOut} •{" "}
+                {stayDetails.rateAmount} Night (CP)
+              </p>
+            </div>
+          </div>
+
+          {/* Col 4: Email & Social Icons (Instagram + WhatsApp) */}
+          <div className="lg:col-span-3 flex flex-col items-center lg:items-end text-center lg:text-right justify-between gap-5">
+            <a
+              href={`mailto:${brand.email}`}
+              className="inline-flex items-center gap-2 text-xs sm:text-sm text-[#212121] hover:text-[#245748] break-all"
+            >
+              <Mail className="h-4 w-4 text-[#1e3f40] shrink-0" />
+              <span>{brand.email}</span>
+            </a>
+
+            <div className="flex items-center gap-3">
               <a
                 href={brand.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-instagram-gradient text-white shadow-md transition-all hover:scale-105"
-                aria-label="Follow Parudeesa on Instagram"
+                aria-label="Instagram"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#dbdcd3] bg-white text-[#1e3f40] hover:bg-instagram-gradient hover:text-white hover:border-transparent transition-all duration-300 shadow-xs"
               >
                 <InstagramIcon className="h-4 w-4" />
               </a>
@@ -68,122 +132,56 @@ export default function Footer() {
                 href={getWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-[#25D366] text-white shadow-md transition-all hover:scale-105"
-                aria-label="Enquire on WhatsApp"
+                aria-label="WhatsApp"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#dbdcd3] bg-white text-[#1e3f40] hover:bg-[#25D366] hover:text-white hover:border-transparent transition-all duration-300 shadow-xs"
               >
                 <WhatsAppIcon className="h-4 w-4" />
               </a>
             </div>
           </div>
-
-          {/* Column 2: Quick Links */}
-          <div className="lg:col-span-2 space-y-4">
-            <h4 className="text-xs uppercase tracking-[0.2em] font-bold text-emerald-400">
-              {footer.columns.quickLinksTitle}
-            </h4>
-            <ul className="space-y-2.5">
-              {navigation.map((item) => (
-                <li key={item.label}>
-                  <a
-                    href={item.href}
-                    className="text-sm text-white/70 hover:text-emerald-400 transition-colors inline-flex items-center gap-1 font-light"
-                  >
-                    <span>{item.label}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Column 3: Contact */}
-          <div className="lg:col-span-3 space-y-4">
-            <h4 className="text-xs uppercase tracking-[0.2em] font-bold text-emerald-400">
-              {footer.columns.contactTitle}
-            </h4>
-
-            <div className="space-y-3 text-sm text-white/75 font-light">
-              <div className="flex items-start gap-2.5">
-                <MapPin className="h-4 w-4 text-emerald-400 shrink-0 mt-1" />
-                <span>
-                  {brand.fullName}
-                  <br />
-                  {brand.location}
-                </span>
-              </div>
-
-              <div className="flex items-center gap-2.5">
-                <Phone className="h-4 w-4 text-emerald-400 shrink-0" />
-                <a
-                  href={`tel:${brand.phone.number}`}
-                  className="hover:text-emerald-400 transition-colors"
-                >
-                  {brand.phone.display}
-                </a>
-              </div>
-
-              <div className="flex items-center gap-2.5">
-                <WhatsAppIcon className="h-4 w-4 text-emerald-400 shrink-0" />
-                <a
-                  href={getWhatsAppUrl()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-emerald-400 transition-colors"
-                >
-                  {brand.whatsapp.display}
-                </a>
-              </div>
-
-              <div className="flex items-center gap-2.5">
-                <Mail className="h-4 w-4 text-emerald-400 shrink-0" />
-                <a
-                  href={`mailto:${brand.email}`}
-                  className="hover:text-emerald-400 transition-colors truncate"
-                >
-                  {brand.email}
-                </a>
-              </div>
-            </div>
-          </div>
-
-          {/* Column 4: Booking & Plan */}
-          <div className="hidden lg:block lg:col-span-3 space-y-4">
-            <h4 className="text-xs uppercase tracking-[0.2em] font-bold text-emerald-400">
-              {footer.columns.bookingTitle}
-            </h4>
-
-            <p className="text-sm text-white/75 font-light leading-relaxed">
-              {footer.columns.bookingDesc}
-            </p>
-
-            {/* Button without circle disc */}
-            <a
-              href={getWhatsAppUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2.5 rounded-xl bg-brand-green px-6 py-3 text-xs font-bold uppercase tracking-wider text-white transition-all hover:bg-brand-green-hover hover:shadow-lg"
-            >
-              <span>{footer.columns.bookingCta}</span>
-              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-            </a>
-          </div>
         </div>
       </div>
 
-      {/* Bottom Footer Bar */}
-      <div className="border-t border-white/10 py-6">
-        <div className="container mx-auto px-3 sm:px-6 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/60 font-light">
-          <div>{footer.copyright}</div>
+      {/* Full-Width Dark Teal Quick Links Bar */}
+      <div className="hidden lg:flex w-full bg-[#1e3f40] text-white py-3.5 px-6 items-center justify-center flex-wrap gap-x-6 gap-y-2">
+        <span className="text-xs uppercase tracking-[0.2em] text-white/80 font-medium">
+          QUICK LINKS -
+        </span>
+        {footer.quickLinks.map((link) => (
+          <Link
+            key={link.label}
+            href={link.href}
+            className="text-xs sm:text-sm uppercase tracking-wider text-white/90 hover:text-[#eaf4e5] transition-colors"
+          >
+            {link.label}
+          </Link>
+        ))}
+        <button
+          type="button"
+          onClick={() => openBookingModal()}
+          className="text-xs sm:text-sm uppercase tracking-wider text-[#eaf4e5] underline hover:text-white transition-colors cursor-pointer"
+        >
+          Book Now
+        </button>
+      </div>
 
-          <div className="inline-flex items-center gap-1.5">
-            <span>{footer.creditText}</span>
-            <a
-              href={footer.creditUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-emerald-400 hover:text-white transition-colors underline decoration-emerald-400/50 underline-offset-4"
-            >
-              {footer.creditName}
-            </a>
+      {/* Bottom White Copyright Strip */}
+      <div className="w-full bg-white border-t border-[#dbdcd3]/80">
+        <div className="container mx-auto px-4 sm:px-8 lg:px-12 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#1e3f40]">
+          <p className="text-center sm:text-left">{footer.copyright}</p>
+          <div className="flex items-center justify-center sm:justify-end gap-4">
+            <p className="text-center sm:text-right">
+              {footer.creditText}{" "}
+              <a
+                href={footer.creditUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-[#245748] hover:underline"
+              >
+                {footer.creditName}
+              </a>
+            </p>
+           
           </div>
         </div>
       </div>

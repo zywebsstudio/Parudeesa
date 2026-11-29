@@ -1,56 +1,56 @@
 import type { Metadata } from "next";
-import Script from "next/script";
-import { Cormorant_Garamond, Manrope } from "next/font/google";
 import SmoothScroll from "@/components/smooth-scroll";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import MobileBottomNav from "@/components/MobileBottomNav";
+import FloatingSocialButtons from "@/components/FloatingSocialButtons";
+import BookingModal from "@/components/BookingModal";
 import { siteData } from "@/data/siteData";
+import "lenis/dist/lenis.css";
+import "aos/dist/aos.css";
 import "./globals.css";
 
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  variable: "--font-cormorant",
-  weight: ["300", "400", "500", "600", "700"],
-  display: "swap",
-});
-
-const manrope = Manrope({
-  subsets: ["latin"],
-  variable: "--font-manrope",
-  weight: ["300", "400", "500", "600", "700"],
-  display: "swap",
-});
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : undefined);
 
 export const metadata: Metadata = {
-  title: "Parudeesa Plantation Pool Villa | Private Pool Stay in Wayanad",
+  ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
+  title: {
+    default:
+      "Parudeesa | An Aesthetic Plantation Pool Villa in Vaduvanchal, Wayanad",
+    template: "%s | Parudeesa Plantation Pool Villa",
+  },
   description:
-    "Experience a peaceful plantation escape at Parudeesa Plantation Pool Villa in Wayanad, Kerala. Discover private pool cottages and a relaxing nature retreat.",
+    "Parudeesa is an aesthetic, couple-friendly plantation pool villa in Vaduvanchal, Wayanad. Enjoy private infinity pools, complimentary breakfast, evening tea & snacks, sky deck views, and indoor games at ₹8,500 per night.",
   keywords: [
     "Parudeesa Plantation Pool Villa",
-    "Private Pool Villa Wayanad",
-    "Luxury Resort Wayanad",
-    "Vaduvanchal Resorts",
-    "Plantation Stay Wayanad",
-    "Kerala Boutique Resort",
-    "Private Pool Cottage Kerala",
-    "Nature Retreat Wayanad",
+    "Resort in Wayanad",
+    "Aesthetic Pool Villa Wayanad",
+    "Couple Friendly Resort Wayanad",
+    "Vaduvanchal Pool Villa",
+    "Private Pool Cottage Wayanad",
+    "Plantation Resort Wayanad",
   ],
   authors: [{ name: "Parudeesa Plantation Pool Villa" }],
   creator: "Zywebs",
-  metadataBase: new URL("https://parudeesa.zywebs.online"),
-  alternates: {
-    canonical: "/",
+  icons: {
+    icon: [{ url: "/logo/logo.png", type: "image/png" }],
+    shortcut: "/logo/logo.png",
+    apple: "/logo/logo.png",
   },
   openGraph: {
-    title: "Parudeesa Plantation Pool Villa | Private Pool Stay in Wayanad",
+    title:
+      "Parudeesa | An Aesthetic Plantation Pool Villa in Vaduvanchal, Wayanad",
     description:
-      "Experience a peaceful plantation escape at Parudeesa Plantation Pool Villa in Wayanad, Kerala. Discover private pool cottages and a relaxing nature retreat.",
-    url: "https://parudeesa.zywebs.online",
+      "An intimate couple-friendly plantation pool villa retreat in Vaduvanchal, Wayanad with private infinity pools and breakfast included.",
     siteName: "Parudeesa Plantation Pool Villa",
     images: [
       {
-        url: "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=1200&q=85",
-        width: 1200,
-        height: 630,
-        alt: "Parudeesa Plantation Pool Villa Wayanad",
+        url: "/imgs/parudeesa-plantation-pool-villa-vaduvanchal-resort-wayanad.jpeg",
+        width: 1280,
+        height: 960,
+        alt: "Parudeesa Aesthetic Plantation Pool Villa in Vaduvanchal, Wayanad",
       },
     ],
     locale: "en_IN",
@@ -58,11 +58,12 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Parudeesa Plantation Pool Villa | Private Pool Stay in Wayanad",
+    title:
+      "Parudeesa | An Aesthetic Plantation Pool Villa in Vaduvanchal, Wayanad",
     description:
-      "Experience a peaceful plantation escape at Parudeesa Plantation Pool Villa in Wayanad, Kerala. Discover private pool cottages and a relaxing nature retreat.",
+      "Couple-friendly plantation pool villas in Vaduvanchal, Wayanad — ₹8,500/night on CP with private plunge pool & breakfast.",
     images: [
-      "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=1200&q=85",
+      "/imgs/parudeesa-plantation-pool-villa-vaduvanchal-resort-wayanad.jpeg",
     ],
   },
   robots: {
@@ -81,64 +82,85 @@ export default function RootLayout({
     "@type": "LodgingBusiness",
     name: siteData.brand.fullName,
     description: siteData.brand.shortDescription,
-    url: "https://parudeesa.zywebs.online",
     telephone: siteData.brand.phone.number,
+    email: siteData.brand.email,
+    image: [
+      "/imgs/parudeesa-plantation-pool-villa-vaduvanchal-resort-wayanad.jpeg",
+      "/imgs/parudeesa-aesthetic-plantation-pool-villa-resort-wayanad.jpeg",
+      "/imgs/parudeesa-private-infinity-pool-deck-resort-wayanad.jpeg",
+    ],
+    priceRange: "₹8,500 / night",
+    checkinTime: "14:00",
+    checkoutTime: "11:00",
     address: {
       "@type": "PostalAddress",
       streetAddress: siteData.location.address.line1,
       addressLocality: siteData.location.address.locality,
       addressRegion: siteData.location.address.district,
       addressCountry: "IN",
-      postalCode: siteData.location.address.pincode,
     },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: "11.5369",
-      longitude: "76.2238",
-    },
+    hasMap: siteData.brand.googleMapsUrl,
+    sameAs: [siteData.brand.instagram],
     amenityFeature: [
       {
         "@type": "LocationFeatureSpecification",
-        name: "Private Outdoor Swimming Pools",
+        name: "Private Infinity Pool",
         value: true,
       },
       {
         "@type": "LocationFeatureSpecification",
-        name: "Plantation Surroundings",
+        name: "Complimentary Breakfast (CP)",
         value: true,
       },
       {
         "@type": "LocationFeatureSpecification",
-        name: "Home-Style Dining",
+        name: "Welcome Drink & Evening Tea & Snacks",
+        value: true,
+      },
+      {
+        "@type": "LocationFeatureSpecification",
+        name: "Free Wi-Fi",
+        value: true,
+      },
+      {
+        "@type": "LocationFeatureSpecification",
+        name: "Private Parking",
+        value: true,
+      },
+      {
+        "@type": "LocationFeatureSpecification",
+        name: "Indoor Games",
+        value: true,
+      },
+      {
+        "@type": "LocationFeatureSpecification",
+        name: "Couple Friendly Property",
         value: true,
       },
     ],
   };
 
   return (
-    <html
-      lang="en"
-      className={`${cormorant.variable} ${manrope.variable} scroll-smooth`}
-    >
+    <html lang="en">
       <head>
-        {/* Fancybox v5 Official CDN CSS */}
-        <link
-          rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css"
-        />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          }}
         />
       </head>
-      <body className="bg-white text-charcoal antialiased selection:bg-brand-green selection:text-white">
-        <SmoothScroll>{children}</SmoothScroll>
-
-        {/* Fancybox v5 Official CDN Service */}
-        <Script
-          src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"
-          strategy="afterInteractive"
-        />
+      <body className="bg-[#fefff2] text-[#212121] antialiased selection:bg-[#245748] selection:text-white">
+        <SmoothScroll>
+          <div className="relative min-h-screen flex flex-col bg-[#fefff2] text-[#212121]">
+            <Header />
+            <main className="flex-1">{children}</main>
+            <Footer />
+            <MobileBottomNav />
+            <FloatingSocialButtons />
+            <BookingModal />
+          </div>
+        </SmoothScroll>
       </body>
     </html>
   );

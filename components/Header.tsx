@@ -1,300 +1,165 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Menu, X, ArrowRight, Phone, MapPin } from "lucide-react";
-import { siteData, getWhatsAppUrl } from "@/data/siteData";
+import { usePathname } from "next/navigation";
+import { siteData, openBookingModal } from "@/data/siteData";
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
+  const lastScrollY = useRef(0);
+  const pathname = usePathname();
 
-  // 3 items on the left, 3 items on the right
-  const leftNavItems = [
-    { label: "Home", href: "#home" },
-    { label: "About", href: "#about" },
-    { label: "Gallery", href: "#gallery" },
-  ];
+  const { navigation, brand } = siteData;
 
-  const rightNavItems = [
-    { label: "Cottages", href: "#cottages" },
-    { label: "Location", href: "#location" },
-    { label: "Contact", href: "#contact" },
-  ];
-
-  const allNavItems = [
-    { label: "Home", href: "#home" },
-    { label: "About", href: "#about" },
-    { label: "Gallery", href: "#gallery" },
-    { label: "Cottages", href: "#cottages" },
-    { label: "Location", href: "#location" },
-    { label: "Contact", href: "#contact" },
-  ];
-
-  // Scroll Detection
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 30) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
+    let ticking = false;
+    lastScrollY.current = Math.max(0, window.scrollY);
+
+    const updateHeaderState = () => {
+      const currentY = Math.max(0, window.scrollY);
+      const prevY = lastScrollY.current;
+      const delta = currentY - prevY;
+
+      setIsScrolled(currentY > 50);
+
+      if (currentY <= 50) {
+        setIsVisible(true);
+        lastScrollY.current = currentY;
+      } else if (Math.abs(delta) >= 4) {
+        if (delta > 0 && currentY > 90) {
+          setIsVisible(false);
+        } else if (delta < 0) {
+          setIsVisible(true);
+        }
+        lastScrollY.current = currentY;
       }
     };
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  // Prevent background scrolling when mobile menu is open
-  useEffect(() => {
-    if (isMobileMenuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-    return () => {
-      document.body.style.overflow = "";
+    const handleScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          updateHeaderState();
+          ticking = false;
+        });
+        ticking = true;
+      }
     };
-  }, [isMobileMenuOpen]);
 
-  const handleMobileNavClick = (href: string) => {
-    setIsMobileMenuOpen(false);
-    const element = document.querySelector(href);
-    if (element) {
-      setTimeout(() => {
-        element.scrollIntoView({ behavior: "smooth" });
-      }, 250);
-    }
-  };
+    const initFrame = window.requestAnimationFrame(updateHeaderState);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll, { passive: true });
+
+    return () => {
+      window.cancelAnimationFrame(initFrame);
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+    };
+  }, [pathname]);
 
   return (
-    <>
-      {/* Main Header Bar */}
-      <header
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-          isScrolled
-            ? "bg-white shadow-md border-b border-gray-100 py-2 sm:py-2.5"
-            : "bg-gradient-to-b from-black/85 via-black/45 to-transparent py-3 sm:py-4"
-        }`}
-      >
-        <div className="container mx-auto px-3 sm:px-6 lg:px-12">
-          <div className="flex items-center justify-between">
-            {/* LEFT NAVIGATION: 3 Items (Home, About, Gallery) */}
-            <nav className="hidden lg:flex items-center gap-7 xl:gap-9 flex-1 justify-start">
-              {leftNavItems.map((item) => (
-                <a
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-out ${
+        isVisible
+          ? "translate-y-0 opacity-100 pointer-events-auto"
+          : "-translate-y-full opacity-0 pointer-events-none"
+      } ${
+        isScrolled
+          ? "bg-white/95 backdrop-blur-md shadow-[0_6px_28px_rgba(30,63,64,0.09)] border-b border-[#dbdcd3]/70 py-2.5 sm:py-3"
+          : "bg-gradient-to-b from-black/60 via-black/25 to-transparent py-3.5 sm:py-5"
+      }`}
+    >
+      <div className="container mx-auto px-4 sm:px-8 lg:px-12">
+        <div className="flex items-center justify-between gap-4">
+          {/* LEFT: Parudeesa Logo */}
+          <Link
+            href="/"
+            className="flex items-center gap-2.5 group shrink-0"
+            aria-label={brand.fullName}
+          >
+            <div
+              className={`relative flex items-center justify-center rounded-xl transition-all duration-300 ${
+                isScrolled
+                  ? "h-10 w-10 sm:h-11 sm:w-11 bg-[#fefff2] border border-[#dbdcd3] p-1"
+                  : "h-10 w-10 sm:h-11 sm:w-11 bg-white/95 shadow-md p-1"
+              }`}
+            >
+              <Image
+                src={brand.logo}
+                alt={brand.fullName}
+                width={40}
+                height={40}
+                priority
+                className="h-full w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+              />
+            </div>
+
+            <div className="flex flex-col items-start leading-none">
+              <Image
+                src={brand.logoText}
+                alt={brand.name}
+                width={108}
+                height={45}
+                priority
+                className={`h-7 sm:h-8 w-auto object-contain transition-all duration-300 ${
+                  isScrolled
+                    ? "logo-text-dark"
+                    : "drop-shadow-sm"
+                }`}
+              />
+              <span
+                className={`text-[8px] sm:text-[8.5px] uppercase tracking-[0.2em] font-medium mt-0.5 transition-colors duration-300 ${
+                  isScrolled ? "text-[#245748]" : "text-white/90"
+                }`}
+              >
+                Plantation Pool Villa
+              </span>
+            </div>
+          </Link>
+
+          {/* CENTER: Desktop Navigation (Home, Rooms, Gallery, Facility, Contact Us) */}
+          <nav
+            aria-label="Primary Navigation"
+            className="hidden lg:flex items-center justify-center gap-7 xl:gap-10"
+          >
+            {navigation.map((item) => {
+              const isActive = pathname === item.href;
+              return (
+                <Link
                   key={item.label}
                   href={item.href}
-                  className={`text-[11px] xl:text-sm tracking-[0.18em] font-medium transition-colors duration-200 ${
+                  className={`relative text-[12px] xl:text-[13px] font-medium uppercase tracking-[0.16em] transition-colors duration-200 py-1 after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[1.5px] after:transition-all after:duration-300 ${
+                    isActive ? "after:w-full" : "after:w-0 hover:after:w-full"
+                  } ${
                     isScrolled
-                      ? "text-gray-800 hover:text-brand-green"
-                      : "text-white/95 hover:text-emerald-400 drop-shadow-sm"
+                      ? "text-[#1e3f40] hover:text-[#245748] after:bg-[#245748]"
+                      : "text-white/95 hover:text-[#eaf4e5] drop-shadow-sm after:bg-white"
                   }`}
                 >
                   {item.label}
-                </a>
-              ))}
-            </nav>
+                </Link>
+              );
+            })}
+          </nav>
 
-            {/* CENTER: LOGO (COMMENTED) + "Parudeesa / — PLANTATION POOL VILLA —" (Zmoksha style) */}
-            <div className="flex items-center justify-center shrink-0">
-              <Link
-                href="#home"
-                className="group flex flex-col items-center justify-center text-center transition-opacity duration-200 hover:opacity-95 select-none"
-                aria-label="Parudeesa Home"
-              >
-                {/* Logo Mark on Left (Desktop & Mobile) - Kept commented out as instructed */}
-                {/* <div
-                  className={`relative flex items-center justify-center rounded-lg p-1 shrink-0 transition-all duration-300 ${
-                    isScrolled
-                      ? "h-8 w-8 sm:h-9 sm:w-9 shadow-xs"
-                      : "h-8 w-8 sm:h-9 sm:w-9 shadow-md"
-                  }`}
-                >
-                  <Image
-                    src="/logo.png"
-                    alt="Parudeesa Logo"
-                    width={36}
-                    height={36}
-                    className="h-full w-auto object-contain"
-                    priority
-                  />
-                </div> */}
-
-                {/* Brand Name: "Parudeesa" (Zmoksha Title Style) */}
-                <span
-                  className={`font-sans text-base uppercase sm:text-2xl lg:text-[22px] font-medium tracking-[0.3em] leading-tight transition-colors duration-200 ${
-                    isScrolled ? "text-gray-900" : "text-white drop-shadow-md"
-                  }`}
-                >
-                  Parudeesa
-                </span>
-
-                {/* Subtitle with Flanking Lines: "— PLANTATION POOL VILLA —" (Centered & Proportional) */}
-                <div className="flex items-center justify-center gap-2 sm:gap-2.5 mt-0.5 sm:mt-1 w-full">
-                  <span
-                    className={`h-[1px] w-3.5 sm:w-5 transition-colors duration-200 ${
-                      isScrolled ? "bg-brand-green" : "bg-brand-green"
-                    }`}
-                  />
-                  <span
-                    className={`text-[5px] sm:text-[6px] tracking-[0.24em] sm:tracking-[0.28em] uppercase font-bold transition-colors duration-200 whitespace-nowrap leading-tight ${
-                      isScrolled ? "text-charcoal-muted" : "text-white/90 drop-shadow-sm"
-                    }`}
-                  >
-                    Plantation Pool Villa
-                  </span>
-                  <span
-                    className={`h-[1px] w-3.5 sm:w-5 transition-colors duration-200 ${
-                      isScrolled ? "bg-brand-green" : "bg-brand-green"
-                    }`}
-                  />
-                </div>
-              </Link>
-            </div>
-
-            {/* RIGHT NAVIGATION: 3 Items (Cottages, Location, Contact) */}
-            <div className="flex items-center justify-end flex-1">
-              <nav className="hidden lg:flex items-center gap-7 xl:gap-9">
-                {rightNavItems.map((item) => (
-                  <a
-                    key={item.label}
-                    href={item.href}
-                    className={`text-[11px] xl:text-sm tracking-[0.18em] font-medium transition-colors duration-200 ${
-                      isScrolled
-                        ? "text-gray-800 hover:text-brand-green"
-                        : "text-white/95 hover:text-emerald-400 drop-shadow-sm"
-                    }`}
-                  >
-                    {item.label}
-                  </a>
-                ))}
-              </nav>
-
-              {/* Mobile Hamburger Menu Button */}
-              <button
-                onClick={() => setIsMobileMenuOpen(true)}
-                className={`lg:hidden flex h-9 w-9 items-center justify-center rounded-xl transition-colors duration-200 ${
-                  isScrolled
-                    ? "text-brand-green hover:bg-brand-green-soft"
-                    : "text-white hover:bg-white/20"
-                }`}
-                aria-label="Open mobile navigation"
-              >
-                <Menu className="h-5 w-5" />
-              </button>
-            </div>
+          {/* RIGHT: Book Now Button (opens Booking Popup Form) */}
+          <div className="flex items-center shrink-0">
+            <button
+              type="button"
+              onClick={() => openBookingModal()}
+              className={`inline-flex items-center justify-center rounded-full px-4 sm:px-6 py-2 sm:py-2.5 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] transition-all duration-300 cursor-pointer shadow-md hover:scale-105 active:scale-95 ${
+                isScrolled
+                  ? "bg-[#1e3f40] text-white hover:bg-[#245748]"
+                  : "bg-[#1e3f40] text-white border border-white/25 hover:bg-[#245748]"
+              }`}
+            >
+              Book Now
+            </button>
           </div>
         </div>
-      </header>
-
-      {/* Self-Contained Mobile Drawer Menu */}
-      {isMobileMenuOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Mobile Navigation"
-          className="fixed inset-0 z-50 flex justify-end"
-        >
-          {/* Backdrop */}
-          <div
-            onClick={() => setIsMobileMenuOpen(false)}
-            className="fixed inset-0 bg-black/60 backdrop-blur-sm transition-opacity duration-300 animate-in fade-in"
-          />
-
-          {/* Slide Drawer */}
-          <div className="relative z-10 flex h-full w-full max-w-sm flex-col justify-between bg-white px-6 py-6 shadow-2xl border-l border-brand-green-subtle overflow-y-auto animate-in slide-in-from-right duration-300">
-            {/* Top Bar with Logo & Close */}
-            <div>
-              <div className="flex items-center justify-between pb-4 border-b border-brand-green-subtle">
-                <div className="flex items-center gap-2.5">
-                  <div className="relative flex h-8 w-8 items-center justify-center rounded-lg bg-white p-1 shadow-sm border border-brand-green-subtle shrink-0">
-                    <Image
-                      src="/logo.png"
-                      alt="Parudeesa Logo"
-                      width={32}
-                      height={32}
-                      className="h-full w-auto object-contain"
-                    />
-                  </div>
-                  <div className="flex flex-col">
-                    <span className="font-sans text-lg uppercase font-medium text-brand-green-dark tracking-[0.05em] leading-tight">
-                      Parudeesa
-                    </span>
-                    <div className="flex items-center gap-1.5 mt-0.5">
-                      <span className="h-[1px] w-2.5 bg-brand-green" />
-                      <span className="text-[7.5px] font-bold text-charcoal-muted tracking-[0.22em] uppercase whitespace-nowrap">
-                        Plantation Pool Villa
-                      </span>
-                      <span className="h-[1px] w-2.5 bg-brand-green" />
-                    </div>
-                  </div>
-                </div>
-
-                <button
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="flex h-8 w-8 items-center justify-center rounded-xl bg-brand-green-soft text-brand-green transition-colors hover:bg-brand-green hover:text-white"
-                  aria-label="Close menu"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
-
-              {/* 6 Clean Nav Links */}
-              <nav className="mt-6">
-                <ul className="space-y-3">
-                  {allNavItems.map((item, index) => (
-                    <li key={item.label}>
-                      <a
-                        href={item.href}
-                        onClick={(e) => {
-                          e.preventDefault();
-                          handleMobileNavClick(item.href);
-                        }}
-                        className="group flex items-center justify-between py-2 text-base font-serif text-charcoal hover:text-brand-green transition-colors"
-                      >
-                        <span>{item.label}</span>
-                        <span className="text-xs font-sans font-bold text-brand-green opacity-40 group-hover:opacity-100">
-                          0{index + 1}
-                        </span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-            </div>
-
-            {/* Bottom Actions */}
-            <div className="pt-5 mt-6 border-t border-brand-green-subtle space-y-4">
-              <a
-                href={getWhatsAppUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex w-full items-center justify-center gap-2.5 rounded-xl bg-brand-green px-5 py-3 text-xs font-bold tracking-wider uppercase text-white shadow-md transition-all hover:bg-brand-green-hover"
-              >
-                <span>Book Your Stay</span>
-                <ArrowRight className="h-4 w-4" />
-              </a>
-
-              <div className="flex items-center justify-between pt-2 text-xs text-charcoal-muted">
-                <a
-                  href={`tel:${siteData.brand.phone.number}`}
-                  className="inline-flex items-center gap-1.5 hover:text-brand-green font-medium"
-                >
-                  <Phone className="h-3.5 w-3.5 text-brand-green" />
-                  <span>{siteData.brand.phone.display}</span>
-                </a>
-                <span className="inline-flex items-center gap-1">
-                  <MapPin className="h-3.5 w-3.5 text-brand-green" />
-                  <span>Wayanad, Kerala</span>
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-    </>
+      </div>
+    </header>
   );
 }

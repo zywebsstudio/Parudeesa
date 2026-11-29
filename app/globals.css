@@ -1,89 +1,285 @@
+@import url("https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap");
 @import "tailwindcss";
 @source "../components";
 @source "../app";
-@source "../lib";
 @source "../data";
 
 @layer base {
   :root {
-    /* Vibrant, Unmistakable Luxury Plantation Green (Extracted from Logo Leaves) */
-    --brand-green: #1E7B4C;
-    --brand-green-hover: #166534;
-    --brand-green-light: #22C55E;
-    --brand-green-dark: #0D3320;
-    --brand-green-soft: #F0FDF4;
-    --brand-green-subtle: #DCFCE7;
-    
-    --bg-pure-white: #FFFFFF;
-    --bg-soft-gray: #FAFAFA;
-    --footer-black: #080C0A;
-    --text-charcoal: #111827;
-    --text-muted: #4B5563;
+    --font-display: 'Cormorant Garamond', Garamond, Georgia, serif;
+    --font-script: 'Alex Brush', cursive;
+    --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+    /* Parudeesa Ivory & Deep Forest Green Palette */
+    --bg-ivory: #fefff2;
+    --bg-pure-white: #ffffff;
+    --bg-sage: #eaf4e5;
+    --brand-teal: #1e3f40;
+    --brand-forest: #245748;
+    --brand-deep: #174033;
+    --brand-emerald: #1a5246;
+    --brand-muted-sage: #a4aea4;
+    --brand-earth: #524a3a;
+    --text-dark: #212121;
+    --border-ivory: #dbdcd3;
   }
 
   html {
-    scroll-behavior: smooth;
-    background-color: #FFFFFF;
-    color: #111827;
-    font-family: var(--font-manrope), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: #fefff2;
+    color: #212121;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
   }
 
   body {
     overflow-x: hidden;
-    background-color: #FFFFFF;
-    color: #111827;
+    background-color: #fefff2;
+    color: #212121;
+    font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
-  h1, h2, h3, h4, .font-serif {
-    font-family: var(--font-cormorant), Garamond, Georgia, serif;
-    letter-spacing: -0.01em;
-  }
-
   ::selection {
-    background-color: #1E7B4C;
-    color: #FFFFFF;
+    background-color: #245748;
+    color: #ffffff;
   }
 }
 
-/* Custom Utilities for Parudeesa Brand Green & Pure White System */
-.bg-brand-green { background-color: #1E7B4C; }
-.bg-brand-green-hover { background-color: #166534; }
-.bg-brand-green-dark { background-color: #0D3320; }
-.bg-brand-green-light { background-color: #22C55E; }
-.bg-brand-green-soft { background-color: #F0FDF4; }
-.bg-brand-green-subtle { background-color: #DCFCE7; }
-.bg-footer-black { background-color: #080C0A; }
-
-.text-brand-green { color: #1E7B4C; }
-.text-brand-green-hover { color: #166534; }
-.text-brand-green-light { color: #22C55E; }
-.text-brand-green-dark { color: #0D3320; }
-.text-footer-black { color: #080C0A; }
-.text-charcoal { color: #111827; }
-.text-charcoal-muted { color: #4B5563; }
-
-.border-brand-green { border-color: #1E7B4C; }
-.border-brand-green-light { border-color: #22C55E; }
-.border-brand-green-subtle { border-color: #DCFCE7; }
-
-/* Custom Instagram Brand Gradient */
-.bg-instagram-gradient {
-  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+.font-display {
+  font-family: var(--font-display);
 }
 
-/* Custom scrollbar */
+.font-script {
+  font-family: var(--font-script);
+}
+
+.font-body {
+  font-family: var(--font-sans);
+}
+
+/* Editorial Overlays & Gradients */
+.bg-forest-gradient {
+  background-image: linear-gradient(to bottom, #1e5e4e, #101c1b);
+}
+
+.bg-instagram-gradient {
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+}
+
+/* Hero Caption Bottom */
+.banner-caption-for {
+  width: 100%;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 5%;
+}
+
+/* Frosted Translucent Ivory Editorial Card (No hard vertical seam) */
+.home-about-card {
+  border-radius: 18px;
+  background: rgba(254, 255, 242, 0.92);
+  backdrop-filter: blur(12px);
+}
+
+/* Organic Mask for Explore Plantation Photo */
+.explore-organic-mask {
+  border-top-right-radius: 160px;
+  border-bottom-right-radius: 80px;
+  border-top-left-radius: 16px;
+  border-bottom-left-radius: 16px;
+  overflow: hidden;
+}
+
+@media (max-width: 1023px) {
+  .explore-organic-mask {
+    border-radius: 16px;
+  }
+}
+
+/* Arch Mask for Active Inclusion Tab Photo */
+.tab-arch-mask {
+  border-top-left-radius: 190px;
+  border-top-right-radius: 190px;
+  border-bottom-left-radius: 16px;
+  border-bottom-right-radius: 16px;
+  overflow: hidden;
+}
+
+/* Dashed Underline Tab Links */
+.parudeesa-tablink {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed #c6c7bd;
+  color: #a4aea4;
+  transition: color 0.3s ease, border-color 0.3s ease;
+  text-align: left;
+  cursor: pointer;
+}
+
+.parudeesa-tablink.is-active {
+  color: #245748;
+  border-bottom-color: #245748;
+}
+
+/* Facility Bottom Cream Fade Overlay */
+.facility-name-bottom {
+  background: linear-gradient(
+    to top,
+    #fefff2 0%,
+    #fefff2 38%,
+    rgba(254, 255, 242, 0.85) 62%,
+    rgba(254, 255, 242, 0) 100%
+  );
+}
+
+.facility-name-bottom::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  width: 48px;
+  height: 2.5px;
+  background-color: #174033;
+  transform: translateX(-50%);
+}
+
+/* Pulsing Video / Story Play Icon */
+.rs-video .video-pulse-ring {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(4px);
+}
+
+.rs-video .video-pulse-ring::before,
+.rs-video .video-pulse-ring::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 105px;
+  height: 105px;
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: zoomBig 3.25s linear infinite;
+}
+
+.rs-video .video-pulse-ring::after {
+  animation-delay: 1.1s;
+}
+
+@keyframes zoomBig {
+  0% {
+    transform: translate(-50%, -50%) scale(0.5);
+    opacity: 1;
+    border-width: 3px;
+  }
+  40% {
+    opacity: 0.5;
+    border-width: 2px;
+  }
+  65% {
+    border-width: 1px;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+    border-width: 1px;
+  }
+}
+
+/* Gallery Hover Frame Overlay */
+.box-group {
+  overflow: hidden;
+  position: relative;
+  border-radius: 10px;
+}
+
+.box-group img {
+  transition: transform 0.55s ease;
+}
+
+.box-group:hover img {
+  transform: scale(1.09);
+}
+
+.box-group .box-overlay {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.box-group:hover .box-overlay {
+  opacity: 1;
+}
+
+/* Wobble Horizontal Hover Effect */
+@keyframes hvr-wobble-horizontal {
+  16.65% { transform: translateX(8px); }
+  33.3% { transform: translateX(-6px); }
+  49.95% { transform: translateX(4px); }
+  66.6% { transform: translateX(-2px); }
+  83.25% { transform: translateX(1px); }
+  100% { transform: translateX(0); }
+}
+
+.hvr-wobble-horizontal:hover {
+  animation: hvr-wobble-horizontal 0.85s ease-in-out 1;
+}
+
+/* Custom subtle scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
 }
+
 ::-webkit-scrollbar-track {
-  background: #FFFFFF;
+  background: #fefff2;
 }
+
 ::-webkit-scrollbar-thumb {
-  background: #1E7B4C;
+  background: #1e3f40;
   border-radius: 9999px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
-  background: #166534;
+  background: #245748;
+}
+
+/* Invert white logo wordmark PNG onto dark ink for light/white backgrounds */
+.logo-text-dark {
+  filter: invert(1) brightness(0.15);
+}
+
+/* Blend light pencil/watercolor sketch paper seamlessly onto #fefff2 canvas */
+.sketch-blend {
+  mix-blend-mode: multiply;
+  filter: grayscale(0.4) contrast(1.1) brightness(1.08);
+  opacity: 0.85;
+}
+
+.sketch-veil-top {
+  background:
+    radial-gradient(ellipse 68% 60% at 40% 52%, transparent 30%, rgba(254, 255, 242, 0.84) 72%, #fefff2 100%),
+    linear-gradient(to bottom, #fefff2 0%, transparent 28%, transparent 72%, #fefff2 100%),
+    linear-gradient(to left, #fefff2 0%, transparent 30%);
+}
+
+.sketch-veil-bottom {
+  background:
+    radial-gradient(ellipse 74% 64% at 46% 58%, transparent 35%, rgba(254, 255, 242, 0.82) 78%, #fefff2 100%),
+    linear-gradient(to bottom, #fefff2 0%, transparent 26%, transparent 78%, #fefff2 100%),
+    linear-gradient(to left, #fefff2 0%, transparent 26%);
 }

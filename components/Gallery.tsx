@@ -1,160 +1,149 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
-import { Maximize2, Sparkles } from "lucide-react";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { EffectCoverflow, Autoplay } from "swiper/modules";
-import "swiper/css";
-import "swiper/css/effect-coverflow";
-
+import Link from "next/link";
+import { Maximize2, ChevronDown, ArrowRight } from "lucide-react";
+import { Fancybox } from "@fancyapps/ui";
+import "@fancyapps/ui/dist/fancybox/fancybox.css";
 import { siteData } from "@/data/siteData";
 
-declare global {
-  interface Window {
-    Fancybox?: any;
-  }
+interface GalleryProps {
+  showAll?: boolean;
 }
 
-export default function Gallery() {
-  const { label, heading, subheading, items } = siteData.gallery;
+export default function Gallery({ showAll = false }: GalleryProps) {
+  const { label, heading, subheading, categories, items } = siteData.gallery;
+  const [selectedCategory, setSelectedCategory] = useState<string>("All");
 
-  // Initialize Fancybox CDN service
+  const baseItems = showAll ? items : items.slice(0, 9);
+  const filteredItems =
+    selectedCategory === "All"
+      ? baseItems
+      : (showAll ? items : items.slice(0, 12)).filter(
+          (item) => item.category === selectedCategory
+        );
+
   useEffect(() => {
-    const bindFancybox = () => {
-      if (typeof window !== "undefined" && window.Fancybox) {
-        window.Fancybox.bind('[data-fancybox="parudeesa-gallery"]', {
-          Hash: false,
-        });
-      }
-    };
-
-    if (typeof window !== "undefined" && window.Fancybox) {
-      bindFancybox();
-    } else {
-      const interval = setInterval(() => {
-        if (typeof window !== "undefined" && window.Fancybox) {
-          bindFancybox();
-          clearInterval(interval);
-        }
-      }, 100);
-      return () => clearInterval(interval);
-    }
+    Fancybox.bind('[data-fancybox="parudeesa-gallery"]', {
+      Hash: false,
+    });
 
     return () => {
-      if (typeof window !== "undefined" && window.Fancybox) {
-        window.Fancybox.destroy();
-      }
+      Fancybox.unbind('[data-fancybox="parudeesa-gallery"]');
+      Fancybox.close();
     };
-  }, []);
+  }, [selectedCategory, showAll]);
 
   return (
     <section
       id="gallery"
-      className="relative bg-white   lg:pt-28 overflow-hidden"
+      className="relative bg-[#fefff2] py-16 sm:py-20 lg:py-24 overflow-hidden"
     >
-      <style>{`
-        .swiper-gallery .swiper-slide {
-          width: 300px;
-          max-width: calc(100% - 30px);
-          transition: all 0.4s ease;
-        }
-        @media (min-width: 640px) {
-          .swiper-gallery .swiper-slide {
-            width: 440px;
-          }
-        }
-        @media (min-width: 1024px) {
-          .swiper-gallery .swiper-slide {
-            width: 560px;
-          }
-        }
-      `}</style>
-
-      {/* Header Container */}
-      <div className="container mx-auto px-3 sm:px-6 lg:px-12 mb-10 sm:mb-12">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2.5 mb-3">
-              <span className="h-0.5 w-7 bg-brand-green" />
-              <span className="text-xs uppercase tracking-[0.25em] font-bold text-brand-green">
-                {label}
-              </span>
-            </div>
-
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-charcoal font-normal leading-[1.15] mb-3">
-              {heading}
-            </h2>
-
-            <p className="text-sm sm:text-base text-charcoal-muted leading-relaxed font-light">
-              {subheading}
-            </p>
-          </div>
-
-         
-        </div>
-      </div>
-
-      {/* 3D Coverflow Swiper (No Borders, Light Natural Overlay, Vibrant Images) */}
-      <div className="w-full relative py-4 overflow-hidden">
-        <Swiper
-          modules={[EffectCoverflow, Autoplay]}
-          effect="coverflow"
-          grabCursor={true}
-          centeredSlides={true}
-          loop={true}
-          slidesPerView="auto"
-          speed={850}
-          autoplay={{
-            delay: 3200,
-            disableOnInteraction: false,
-            pauseOnMouseEnter: true,
-          }}
-          coverflowEffect={{
-            rotate: 14,
-            stretch: 0,
-            depth: 140,
-            modifier: 1.2,
-            slideShadows: false,
-          }}
-          className="swiper-gallery w-full !overflow-visible"
+      <div className="container mx-auto px-4 sm:px-8 lg:px-12 relative z-10">
+        {/* Gallery Header */}
+        <div
+          data-aos="fade-up"
+          className="text-center max-w-3xl mx-auto mb-10 sm:mb-12"
         >
-          {items.map((item) => (
-            <SwiperSlide key={item.id} className="cursor-pointer">
-              <a
-                href={item.image}
-                data-fancybox="parudeesa-gallery"
-                data-caption={`<strong>${item.title}</strong> &bull; ${item.category}`}
-                className="group relative block aspect-[4/5] sm:aspect-[16/10] w-full rounded-xl overflow-hidden g transition-all duration-500  select-none"
+          <p className="font-display text-sm sm:text-base uppercase tracking-[0.22em] text-[#245748]">
+            {label}
+          </p>
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl uppercase tracking-wide text-[#1e3f40] mt-1">
+            {heading}
+          </h2>
+          <p className="text-xs sm:text-sm text-[#524a3a] mt-3 leading-relaxed">
+            {subheading}
+          </p>
+        </div>
+
+        {/* Category Filter Tabs */}
+        <div
+          data-aos="fade-up"
+          className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-4 mb-10 sm:mb-12"
+        >
+          {categories.map((cat) => {
+            const isActive = selectedCategory === cat;
+            return (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setSelectedCategory(cat)}
+                className={`relative rounded-[10px] border px-4 sm:px-6 py-2.5 font-display text-sm sm:text-base uppercase tracking-[0.16em] transition-all duration-300 cursor-pointer ${
+                  isActive
+                    ? "bg-[#174033] text-[#fefff2] border-[#174033] shadow-md"
+                    : "bg-[#fefff2] text-[#174033] border-[#c6c7bd] hover:border-[#174033]"
+                }`}
               >
-                {/* Vibrant Resort Image with Slow Zoom on Hover */}
-                <Image
-                  src={item.image}
-                  alt={item.title}
-                  fill
-                  sizes="(max-width: 640px) 300px, (max-width: 1024px) 440px, 560px"
-                  className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-108"
-                />
+                <span>{cat}</span>
+                {isActive && (
+                  <ChevronDown className="w-4 h-4 text-[#174033] absolute -bottom-4 left-1/2 -translate-x-1/2" />
+                )}
+              </button>
+            );
+          })}
+        </div>
 
-                {/* Subtle Bottom-Only Scrim for Text Legibility (80%+ of photo is 100% natural and bright) */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent transition-opacity duration-300 group-hover:from-black/75" />
+        {/* 3-Column Photo Grid + Fancybox Lightbox */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+          {filteredItems.map((item, idx) => (
+            <a
+              key={item.id}
+              href={item.image}
+              data-fancybox="parudeesa-gallery"
+              data-caption={`${item.title} — ${item.category}`}
+              data-aos="fade-up"
+              data-aos-delay={(idx % 3) * 80}
+              className="box-group block relative aspect-[4/3] bg-[#101c1b] shadow-md hover:shadow-xl transition-shadow duration-300"
+            >
+              <Image
+                src={item.image}
+                alt={item.alt}
+                fill
+                className="object-cover object-center"
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 30vw"
+              />
 
-                {/* Bottom Title & Fancybox Expand Icon */}
-                <div className="absolute bottom-4 sm:bottom-5 left-4 right-4 sm:left-5 sm:right-5 z-10 flex items-center justify-between gap-3">
-                  <div>
-                    <h3 className="font-serif text-lg sm:text-2xl font-normal text-white group-hover:text-emerald-300 transition-colors leading-tight drop-shadow-md">
-                      {item.title}
-                    </h3>
-                  </div>
-
-                  <span className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/40 backdrop-blur-md group-hover:bg-brand-green text-white flex items-center justify-center transition-all duration-300 shrink-0 border border-white/30 shadow-lg">
-                    <Maximize2 className="w-4 h-4 transition-transform group-hover:scale-110" />
+              {/* Subtle Bottom Caption */}
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent p-4 flex items-end justify-between gap-2">
+                <div>
+                  <span className="text-[10px] uppercase tracking-[0.18em] text-[#eaf4e5] block">
+                    {item.category}
                   </span>
+                  <h3 className="font-display text-base sm:text-lg text-white leading-tight mt-0.5">
+                    {item.title}
+                  </h3>
                 </div>
-              </a>
-            </SwiperSlide>
+              </div>
+
+              {/* Hover Lightbox Overlay */}
+              <div className="box-overlay absolute inset-0 bg-black/60 flex flex-col items-center justify-center text-white p-4 text-center">
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#174033] shadow-lg mb-2.5">
+                  <Maximize2 className="h-5 w-5" />
+                </span>
+                <p className="font-display text-lg uppercase tracking-wider">
+                  {item.title}
+                </p>
+                <span className="text-[11px] uppercase tracking-widest text-[#eaf4e5] mt-1">
+                  {item.category}
+                </span>
+              </div>
+            </a>
           ))}
-        </Swiper>
+        </div>
+
+        {/* Link to Full Gallery Page when on Home */}
+        {!showAll && (
+          <div className="mt-10 flex justify-center">
+            <Link
+              href="/gallery"
+              className="inline-flex items-center gap-2 rounded-full bg-[#1e3f40] hover:bg-[#245748] text-white px-7 py-3 text-xs font-display uppercase tracking-[0.2em] transition-all duration-300 shadow-md hover:scale-105"
+            >
+              <span>View Full Gallery ({items.length} Photos)</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+        )}
       </div>
     </section>
   );

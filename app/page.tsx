@@ -1,39 +1,34 @@
-import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
-import Cottages from "@/components/Cottages";
+import Rooms from "@/components/Rooms";
+import Facilities from "@/components/Facilities";
 import Gallery from "@/components/Gallery";
-import Experiences from "@/components/Experiences";
 import Testimonials from "@/components/Testimonials";
-import Location from "@/components/Location";
-import Booking from "@/components/Booking";
-import Footer from "@/components/Footer";
-import FloatingSocialButtons from "@/components/FloatingSocialButtons";
+import InstagramShowcase from "@/components/InstagramShowcase";
 
 export default function Home() {
   return (
-    <div className="relative min-h-screen flex flex-col bg-white text-charcoal">
-      {/* Navigation Header */}
-      <Header />
+    <>
+      {/* 1. Hero */}
+      <Hero />
 
-      {/* Main Content Sections */}
-      <main className="flex-1">
-        <Hero />
-        <About />
-        <Cottages />
-        <Gallery />
-        <Experiences />
-        <Testimonials />
-        <Booking />
+      {/* 2. About Us */}
+      <About />
 
-        <Location />
-      </main>
+      {/* 3. Rooms */}
+      <Rooms />
 
-      {/* Footer */}
-      <Footer />
+      {/* 4. Facility */}
+      <Facilities />
 
-      {/* Floating Action Buttons */}
-      <FloatingSocialButtons />
-    </div>
+      {/* 5. Gallery */}
+      <Gallery />
+
+      {/* 6. Testimonial */}
+      <Testimonials />
+
+      {/* 7. Insta */}
+      <InstagramShowcase />
+    </>
   );
 }
