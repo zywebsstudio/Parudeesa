@@ -7,7 +7,7 @@ import { siteData, getWhatsAppUrl } from "@/data/siteData";
 
 export default function FloatingSocialButtons() {
   return (
-    <div className="fixed bottom-20 lg:bottom-7 right-3.5 sm:right-5 z-30 flex flex-col items-center gap-2">
+    <div className="fixed bottom-16 lg:bottom-7 right-3.5 sm:right-5 z-30 flex flex-col items-center gap-2">
       {/* Instagram Floating Button */}
       <a
         href={siteData.brand.instagram}

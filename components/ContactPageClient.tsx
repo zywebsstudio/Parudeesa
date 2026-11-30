@@ -175,29 +175,6 @@ export default function ContactPageClient() {
                 </div>
                 <ArrowRight className="h-4 w-4 text-[#245748] shrink-0 group-hover:translate-x-1 transition-transform" />
               </a>
-
-              {/* Google Maps */}
-              <a
-                href={brand.googleMapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center justify-between rounded-2xl border border-[#dbdcd3] bg-white p-4 hover:border-[#245748] hover:shadow-md transition-all"
-              >
-                <div className="flex items-center gap-3.5">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#eaf4e5] text-[#1e3f40] border border-[#dbdcd3] shadow-sm group-hover:scale-105 transition-transform">
-                    <MapPin className="h-5 w-5" />
-                  </span>
-                  <div>
-                    <span className="block text-[10px] uppercase tracking-wider font-semibold text-[#524a3a]">
-                      Google Maps
-                    </span>
-                    <span className="text-sm sm:text-base font-semibold text-[#1e3f40]">
-                      {brand.location}
-                    </span>
-                  </div>
-                </div>
-                <ArrowRight className="h-4 w-4 text-[#245748] group-hover:translate-x-1 transition-transform" />
-              </a>
             </div>
 
             {/* Stay Quick Summary */}

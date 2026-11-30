@@ -57,10 +57,10 @@ export default function Gallery({ showAll = false }: GalleryProps) {
           </p>
         </div>
 
-        {/* Category Filter Tabs */}
+        {/* Category Filter Tabs (Horizontal Scroll on Mobile, Wrapped on Desktop) */}
         <div
           data-aos="fade-up"
-          className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-4 mb-10 sm:mb-12"
+          className="no-scrollbar flex flex-nowrap md:flex-wrap items-center justify-start md:justify-center gap-2.5 sm:gap-4 overflow-x-auto md:overflow-visible pb-5 md:pb-0 -mx-4 px-4 sm:-mx-8 sm:px-8 md:mx-0 md:px-0 mb-6 sm:mb-12"
         >
           {categories.map((cat) => {
             const isActive = selectedCategory === cat;
@@ -69,7 +69,7 @@ export default function Gallery({ showAll = false }: GalleryProps) {
                 key={cat}
                 type="button"
                 onClick={() => setSelectedCategory(cat)}
-                className={`relative rounded-[10px] border px-4 sm:px-6 py-2.5 font-display text-sm sm:text-base uppercase tracking-[0.16em] transition-all duration-300 cursor-pointer ${
+                className={`relative shrink-0 whitespace-nowrap rounded-[10px] border px-4 sm:px-6 py-2.5 font-display text-sm sm:text-base uppercase tracking-[0.16em] transition-all duration-300 cursor-pointer ${
                   isActive
                     ? "bg-[#174033] text-[#fefff2] border-[#174033] shadow-md"
                     : "bg-[#fefff2] text-[#174033] border-[#c6c7bd] hover:border-[#174033]"
@@ -137,7 +137,7 @@ export default function Gallery({ showAll = false }: GalleryProps) {
           <div className="mt-10 flex justify-center">
             <Link
               href="/gallery"
-              className="inline-flex items-center gap-2 rounded-full bg-[#1e3f40] hover:bg-[#245748] text-white px-7 py-3 text-xs font-display uppercase tracking-[0.2em] transition-all duration-300 shadow-md hover:scale-105"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#1e3f40] hover:bg-[#245748] text-white px-7 py-3 text-xs font-display uppercase tracking-[0.2em] transition-all duration-300 shadow-md hover:scale-105"
             >
               <span>View Full Gallery ({items.length} Photos)</span>
               <ArrowRight className="w-3.5 h-3.5" />

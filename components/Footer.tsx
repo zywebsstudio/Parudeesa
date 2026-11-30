@@ -14,13 +14,13 @@ export default function Footer() {
   return (
     <footer
       id="contact"
-      className="bg-[#fefff2] text-[#212121] border-t border-[#dbdcd3] overflow-hidden pb-20 lg:pb-0"
+      className="bg-[#fefff2] text-[#212121] border-t border-[#dbdcd3] overflow-hidden pb-16 lg:pb-0"
     >
       {/* Top Address & Contact Row */}
       <div className="container mx-auto px-4 sm:px-8 lg:px-12">
         <div className="py-10 sm:py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 items-start">
           {/* Col 1: Logo & Short Tagline */}
-          <div className="lg:col-span-3 flex flex-col items-center lg:items-start text-center lg:text-left">
+          <div className="lg:col-span-3 hidden lg:flex flex-col items-center lg:items-start text-center lg:text-left">
             <Link
               href="/"
               className="inline-flex items-center gap-3 mb-3"
@@ -54,7 +54,7 @@ export default function Footer() {
           </div>
 
           {/* Col 2: Address & Google Maps */}
-          <div className="lg:col-span-3 flex flex-col items-center lg:items-start text-center lg:text-left">
+          <div className="lg:col-span-3 hidden lg:flex flex-col items-center lg:items-start text-center lg:text-left">
             <div className="flex items-start gap-3">
               <span className="mt-0.5 text-[#1e3f40] shrink-0">
                 <MapPin className="h-5 w-5" />
@@ -117,7 +117,7 @@ export default function Footer() {
               <span>{brand.email}</span>
             </a>
 
-            <div className="flex items-center gap-3">
+            <div className="hidden lg:flex items-center gap-3">
               <a
                 href={brand.instagram}
                 target="_blank"
@@ -166,9 +166,9 @@ export default function Footer() {
       </div>
 
       {/* Bottom White Copyright Strip */}
-      <div className="w-full bg-white border-t border-[#dbdcd3]/80">
-        <div className="container mx-auto px-4 sm:px-8 lg:px-12 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#1e3f40]">
-          <p className="text-center sm:text-left">{footer.copyright}</p>
+      <div className="w-full  border-t border-[#dbdcd3]/80">
+        <div className="container mx-auto px-4 sm:px-8 lg:px-12 pt-2 lg:py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#1e3f40]">
+          <p className="text-center sm:text-left hidden lg:flex">{footer.copyright}</p>
           <div className="flex items-center justify-center sm:justify-end gap-4">
             <p className="text-center sm:text-right">
               {footer.creditText}{" "}

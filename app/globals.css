@@ -54,10 +54,6 @@
   font-family: var(--font-script);
 }
 
-.font-body {
-  font-family: var(--font-sans);
-}
-
 /* Editorial Overlays & Gradients */
 .bg-forest-gradient {
   background-image: linear-gradient(to bottom, #1e5e4e, #101c1b);
@@ -75,58 +71,6 @@
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  padding-bottom: 5%;
-}
-
-/* Frosted Translucent Ivory Editorial Card (No hard vertical seam) */
-.home-about-card {
-  border-radius: 18px;
-  background: rgba(254, 255, 242, 0.92);
-  backdrop-filter: blur(12px);
-}
-
-/* Organic Mask for Explore Plantation Photo */
-.explore-organic-mask {
-  border-top-right-radius: 160px;
-  border-bottom-right-radius: 80px;
-  border-top-left-radius: 16px;
-  border-bottom-left-radius: 16px;
-  overflow: hidden;
-}
-
-@media (max-width: 1023px) {
-  .explore-organic-mask {
-    border-radius: 16px;
-  }
-}
-
-/* Arch Mask for Active Inclusion Tab Photo */
-.tab-arch-mask {
-  border-top-left-radius: 190px;
-  border-top-right-radius: 190px;
-  border-bottom-left-radius: 16px;
-  border-bottom-right-radius: 16px;
-  overflow: hidden;
-}
-
-/* Dashed Underline Tab Links */
-.parudeesa-tablink {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  padding-bottom: 12px;
-  border-bottom: 1px dashed #c6c7bd;
-  color: #a4aea4;
-  transition: color 0.3s ease, border-color 0.3s ease;
-  text-align: left;
-  cursor: pointer;
-}
-
-.parudeesa-tablink.is-active {
-  color: #245748;
-  border-bottom-color: #245748;
 }
 
 /* Facility Bottom Cream Fade Overlay */
@@ -263,23 +207,42 @@
   filter: invert(1) brightness(0.15);
 }
 
+/* Keep green emblem on dark hero with a subtle luminous halo (no box, no invert) */
+.logo-emblem-hero {
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.55)) drop-shadow(0 1px 3px rgba(0, 0, 0, 0.28));
+}
+
+/* Keep green emblem on dark hero with a subtle luminous halo (no box, no invert) */
+.logo-emblem-hero {
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.55)) drop-shadow(0 1px 3px rgba(0, 0, 0, 0.28));
+}
+
 /* Blend light pencil/watercolor sketch paper seamlessly onto #fefff2 canvas */
 .sketch-blend {
   mix-blend-mode: multiply;
-  filter: grayscale(0.4) contrast(1.1) brightness(1.08);
-  opacity: 0.85;
+  filter: grayscale(0.5) contrast(1.1) brightness(1.1);
 }
 
 .sketch-veil-top {
   background:
-    radial-gradient(ellipse 68% 60% at 40% 52%, transparent 30%, rgba(254, 255, 242, 0.84) 72%, #fefff2 100%),
-    linear-gradient(to bottom, #fefff2 0%, transparent 28%, transparent 72%, #fefff2 100%),
-    linear-gradient(to left, #fefff2 0%, transparent 30%);
+    radial-gradient(ellipse 74% 66% at 40% 50%, transparent 34%, rgba(254, 255, 242, 0.78) 74%, #fefff2 100%),
+    linear-gradient(to bottom, #fefff2 0%, transparent 22%, transparent 76%, #fefff2 100%),
+    linear-gradient(to left, #fefff2 0%, transparent 28%);
 }
 
 .sketch-veil-bottom {
   background:
-    radial-gradient(ellipse 74% 64% at 46% 58%, transparent 35%, rgba(254, 255, 242, 0.82) 78%, #fefff2 100%),
-    linear-gradient(to bottom, #fefff2 0%, transparent 26%, transparent 78%, #fefff2 100%),
-    linear-gradient(to left, #fefff2 0%, transparent 26%);
+    radial-gradient(ellipse 70% 62% at 50% 54%, transparent 25%, rgba(254, 255, 242, 0.82) 72%, #fefff2 100%),
+    linear-gradient(to bottom, #fefff2 0%, transparent 28%, transparent 74%, #fefff2 100%),
+    linear-gradient(to right, #fefff2 0%, transparent 22%, transparent 80%, #fefff2 100%);
+}
+
+/* Hide scrollbars cleanly while preserving horizontal touch scroll */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }

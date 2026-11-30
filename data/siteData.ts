@@ -25,7 +25,6 @@ export interface InclusionTabItem {
   shortLabel: string;
   image: string;
   alt: string;
-  description: string;
 }
 
 export interface FacilityCard {
@@ -56,7 +55,6 @@ export const siteData = {
       state: "Kerala",
       country: "India",
     },
-    googleMapsUrl: "https://maps.app.goo.gl/QKc2ZPRgw9JydQUs5?g_st=iwb",
     mapEmbedUrl:
       "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31295.12!2d76.2238466!3d11.5369654!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba609f3e43343ef%3A0xc3cf9c9a6230f2ee!2sVaduvanchal%2C%20Kerala!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin",
   },
@@ -64,7 +62,6 @@ export const siteData = {
   brand: {
     name: "Parudeesa",
     fullName: "Parudeesa Plantation Pool Villa",
-    subtitle: "An Aesthetic Plantation Pool Villa",
     tagline: "An Aesthetic Plantation Pool Villa in Vaduvanchal, Wayanad",
     shortDescription:
       "An intimate, couple-friendly plantation pool villa sanctuary nestled in the emerald tea and areca estates of Vaduvanchal, Wayanad.",
@@ -87,10 +84,6 @@ export const siteData = {
     instagram:
       "https://www.instagram.com/parudeesa_poolvillas?gwpx=MXY1ODZlNGlpeDMwdQ%3D%3D&utm_source=qr",
     instagramHandle: "@parudeesa_poolvillas",
-    developer: {
-      name: "Zywebs",
-      url: "https://www.zywebs.online/",
-    },
   },
 
   stayDetails: {
@@ -118,6 +111,7 @@ export const siteData = {
 
   navigation: [
     { label: "Home", href: "/" },
+    { label: "About Us", href: "/about" },
     { label: "Rooms", href: "/rooms" },
     { label: "Gallery", href: "/gallery" },
     { label: "Facility", href: "/facilities" },
@@ -135,58 +129,43 @@ export const siteData = {
   pageBanners: {
     about: {
       title: "About Us",
-      subtitle: "An Aesthetic Plantation Pool Villa in Vaduvanchal, Wayanad",
-      breadcrumb: "About Us",
       image:
         "/imgs/parudeesa-plantation-pool-villa-vaduvanchal-resort-wayanad.jpeg",
       alt: "Parudeesa aesthetic plantation pool villas in Vaduvanchal, Wayanad",
     },
     rooms: {
-      title: "Rooms & Villas",
-      subtitle: "Private Infinity Pool Cottages • ₹8,500/- Per Night (CP)",
-      breadcrumb: "Rooms",
+      title: "Our Rooms",
       image:
-        "/imgs/parudeesa-aesthetic-plantation-pool-villa-resort-wayanad.jpeg",
-      alt: "Parudeesa private infinity pool villas in Vaduvanchal, Wayanad",
+        "/imgs/parudeesa-aesthetic-villa-bedroom-pool-access-wayanad.jpeg",
+      alt: "Parudeesa aesthetic villa bedroom opening onto private plunge pool",
     },
     facilities: {
-      title: "Facilities",
-      subtitle: "Curated Comforts Amidst Emerald Tea Slopes",
-      breadcrumb: "Facilities",
+      title: "Our Facilities",
       image:
         "/imgs/parudeesa-viewpoint-bridge-deck-vaduvanchal-wayanad.jpeg",
       alt: "Elevated sky deck bridge at Parudeesa resort Wayanad",
     },
     gallery: {
-      title: "Gallery",
-      subtitle: "Real Glimpses of Parudeesa Plantation Pool Villa",
-      breadcrumb: "Gallery",
+      title: "Our Gallery",
       image:
         "/imgs/parudeesa-private-infinity-pool-deck-resort-wayanad.jpeg",
       alt: "Private infinity pool deck at Parudeesa resort Wayanad",
     },
     contact: {
       title: "Contact Us",
-      subtitle: "Plan Your Escape in Vaduvanchal, Wayanad",
-      breadcrumb: "Contact Us",
       image:
         "/imgs/parudeesa-plantation-dining-veranda-resort-wayanad.jpeg",
-      alt: "Parudeesa dining veranda and hospitality lounge in Wayanad",
+      alt: "Couple-friendly private pool cottage surrounded by tea hills in Wayanad",
     },
   },
 
   hero: {
-    topTitle: "VADUVANCHAL, WAYANAD • COUPLE FRIENDLY SANCTUARY",
-    heading: "Parudeesa",
     subheading: "An Aesthetic Plantation Pool Villa",
-    description:
-      "Private infinity plunge pools, emerald tea slopes, and serene mornings designed exclusively for unhurried escapes.",
     desktopImage:
-      "/imgs/parudeesa-plantation-pool-villa-vaduvanchal-resort-wayanad.jpeg",
+      "/imgs/desktophero.png",
     mobileImage:
-      "/imgs/parudeesa-aesthetic-sky-deck-sunset-resort-wayanad.jpeg",
+      "/imgs/parudeesa-golden-hour-poolside-sitout-wayanad.jpeg",
     alt: "Parudeesa Aesthetic Plantation Pool Villa in Vaduvanchal, Wayanad",
-    ratePill: "₹8,500 / Night • 2 Adults (CP) • Breakfast Included",
   },
 
   about: {
@@ -203,10 +182,6 @@ export const siteData = {
     sketchBottomImage: "/imgs/abtleft2.png",
     sketchBottomAlt:
       "Line art illustration of couple overlooking emerald Vaduvanchal hills in Wayanad",
-    leftImage:
-      "/imgs/parudeesa-plantation-walk-steps-aesthetic-resort-wayanad.jpeg",
-    leftAlt:
-      "Stone steps winding through green tea plantations at Parudeesa resort Wayanad",
     rightImage:
       "/imgs/parudeesa-aesthetic-botanical-suite-resort-wayanad.jpeg",
     rightAlt:
@@ -219,22 +194,18 @@ export const siteData = {
       description:
         "Every stay at Parudeesa includes thoughtful warm comforts — from your refreshing welcome drink and homemade Wayanad breakfast to evening tea, indoor games, high-speed Wi-Fi, and private estate parking.",
       leftImage:
-        "/imgs/parudeesa-plantation-dining-veranda-resort-wayanad.jpeg",
+        "/imgs/newimg.png",
       leftAlt:
         "Couple friendly private pool villa nestled in Vaduvanchal plantation, Wayanad",
       sectionBarTitle: "INCLUSIONS & EXPERIENCES",
       tabs: [
-
-
-         {
+        {
           id: "welcome-drink",
           name: "Welcome Drink",
           shortLabel: "Welcome\nDrink",
           image:
             "/imgs/parudeesa-golden-hour-poolside-sitout-wayanad.jpeg",
           alt: "Golden hour poolside sit-out veranda at Parudeesa aesthetic villa Wayanad",
-          description:
-            "Be greeted with a refreshing estate welcome drink as you settle into the calm rhythm of Vaduvanchal.",
         },
         {
           id: "breakfast",
@@ -243,10 +214,7 @@ export const siteData = {
           image:
             "/imgs/parudeesa-plantation-dining-veranda-resort-wayanad.jpeg",
           alt: "Plantation dining veranda serving complimentary breakfast at Parudeesa Wayanad",
-          description:
-            "Start your morning on our breezy plantation veranda with freshly prepared complimentary breakfast (CP plan included in your stay).",
         },
-       
         {
           id: "evening-tea",
           name: "Evening Tea & Snacks",
@@ -254,8 +222,6 @@ export const siteData = {
           image:
             "/imgs/parudeesa-tea-coffee-corner-aesthetic-villa-wayanad.jpeg",
           alt: "Aesthetic tea and coffee corner inside Parudeesa villa in Wayanad",
-          description:
-            "Savor hot evening tea and local snacks as the afternoon mist drifts across the surrounding tea garden.",
         },
         {
           id: "indoor-games",
@@ -264,8 +230,6 @@ export const siteData = {
           image:
             "/imgs/parudeesa-indoor-games-lounge-resort-wayanad.jpeg",
           alt: "Indoor games lounge with chess, ludo, and card games at Parudeesa Wayanad",
-          description:
-            "Enjoy relaxed evenings indoors with wooden chess, Ludo, tic-tac-toe, and classic board and card games.",
         },
         {
           id: "sky-deck",
@@ -274,8 +238,6 @@ export const siteData = {
           image:
             "/imgs/parudeesa-viewpoint-bridge-deck-vaduvanchal-wayanad.jpeg",
           alt: "Elevated sky deck bridge over tea plantations at Parudeesa Vaduvanchal",
-          description:
-            "Stroll across our signature elevated sky deck and stone plantation paths framed by tall silver oaks and cardamom hills.",
         },
         {
           id: "wifi-parking",
@@ -284,8 +246,6 @@ export const siteData = {
           image:
             "/imgs/parudeesa-aerial-plantation-estate-parking-resort-wayanad.jpeg",
           alt: "Aerial view of Parudeesa plantation estate and private guest parking in Wayanad",
-          description:
-            "Stay connected effortlessly with complimentary Wi-Fi and convenient on-site private parking inside the estate.",
         },
       ] as InclusionTabItem[],
     },
@@ -308,7 +268,6 @@ export const siteData = {
   },
 
   rooms: {
-    label: "ACCOMMODATIONS",
     heading: "Private Plantation Pool Villas",
     description:
       "Intimate forest-green villas perched over lush Wayanad tea slopes. Every villa features a private outdoor plunge pool, bright aesthetic interiors, ensuite rain shower, and thoughtful CP inclusions — at ₹8,500/- per night for 2 adults.",
@@ -322,14 +281,13 @@ export const siteData = {
         description:
           "Our signature gabled plantation cottage opening directly onto an elevated blue-tiled private plunge pool, framed by palms and fresh mountain air.",
         image:
-          "/imgs/parudeesa-aesthetic-plantation-pool-villa-resort-wayanad.jpeg",
+          "/imgs/parudeesa-plantation-dining-veranda-resort-wayanad.jpeg",
         alt: "Parudeesa aesthetic plantation private pool villa in Vaduvanchal, Wayanad",
         poolHighlight: "Private Infinity Plunge Pool",
         features: [
-          "Private Plunge Pool",
           "Breakfast Included (CP)",
           "Welcome Drink & Evening Tea",
-          "Private Poolside Sit-Out",
+          "Private Pool & side Sit-Out",
           "Wi-Fi & Parking",
         ],
       },
@@ -342,13 +300,12 @@ export const siteData = {
         description:
           "Crafted for couples seeking quiet seclusion. Features warm wooden furnishings, patterned mosaic floors, French grid doors to your pool deck, and serene plantation views.",
         image:
-          "/imgs/parudeesa-private-pool-cottages-vaduvanchal-wayanad.jpeg",
+          "/imgs/parudeesa-golden-hour-poolside-sitout-wayanad.jpeg",
         alt: "Couple friendly private pool cottages nestled in tea slopes at Parudeesa Wayanad",
         poolHighlight: "Couple Friendly Privacy",
         features: [
           "Couple Friendly Retreat",
           "French Doors to Pool",
-          "Ensuite Rain Shower",
           "Indoor Games & Sky Deck",
           "Check-in 2 PM • Out 11 AM",
         ],
@@ -623,8 +580,6 @@ export const siteData = {
   testimonials: {
     label: "GUEST VOICES",
     heading: "Hear What Our Guests Say About Their Parudeesa Moments",
-    subheading:
-      "Memorable couple getaways and quiet plantation retreats in Vaduvanchal, Wayanad.",
     storyCards: [
       {
         id: "story-1",
@@ -689,7 +644,6 @@ export const siteData = {
   },
 
   instagram: {
-    label: "INSTAGRAM MOMENTS",
     heading: "Explore More",
     handle: "@parudeesa_poolvillas",
     url: "https://www.instagram.com/parudeesa_poolvillas?gwpx=MXY1ODZlNGlpeDMwdQ%3D%3D&utm_source=qr",

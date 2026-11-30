@@ -16,68 +16,70 @@ export default function Rooms({ isStandalonePage = false }: RoomsProps) {
   return (
     <section
       id="rooms"
-      className="relative bg-[#fefff2] py-16 sm:py-20 lg:py-24 overflow-hidden border-t border-[#dbdcd3]/70"
+      className={`relative bg-[#fefff2] overflow-hidden ${
+        isStandalonePage ? "py-14 sm:py-20 lg:py-24" : "lg:-mt-20"
+      }`}
     >
       <div className="container mx-auto px-4 sm:px-8 lg:px-12 relative z-10">
-        {/* Section Header */}
-        <div
-          data-aos="fade-up"
-          className="text-center max-w-3xl mx-auto mb-12 sm:mb-14"
-        >
-          <p className="font-display text-base sm:text-xl uppercase tracking-[0.2em] text-[#245748]">
-            {rooms.label}
-          </p>
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl uppercase tracking-wide text-[#1e3f40] mt-1 mb-4">
-            {rooms.heading}
-          </h2>
-          <p className="text-xs sm:text-sm text-[#212121]/85 leading-relaxed">
-            {rooms.description}
-          </p>
-        </div>
-
-        {/* 2 Showcase Villa Cards */}
-       
-
-        {/* Asymmetric Spotlight Strip with Circular Dashed Badge */}
-        <div
-          data-aos="fade-up"
-          className="relative flex flex-col lg:flex-row items-center lg:items-stretch justify-between gap-6 lg:gap-3 my-8 lg:my-14"
-        >
-          {/* Left Wide Bedroom-to-Pool Image */}
-          <div className="w-full lg:w-[63.5%] relative aspect-[16/10] rounded-[12px] overflow-hidden shadow-xl">
-            <Image
-              src={rooms.spotlight.leftImage}
-              alt={rooms.spotlight.leftAlt}
-              fill
-              className="object-cover object-center"
-              sizes="(max-width: 1024px) 100vw, 55vw"
-            />
+        {/* Section Header (Shown on Home; /rooms already has the PageBanner heading) */}
+        {!isStandalonePage && (
+          <div
+            data-aos="fade-up"
+            className="text-center max-w-4xl mx-auto mb-12 sm:mb-14"
+          >
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl uppercase tracking-wide text-[#1e3f40] mt-1 mb-4">
+              {rooms.heading}
+            </h2>
+            <p className="text-xs sm:text-sm text-[#212121]/85 leading-relaxed">
+              {rooms.description}
+            </p>
           </div>
+        )}
 
-          {/* Center Circular Dashed Badge */}
-          <div className="lg:absolute lg:top-1/2 lg:-translate-y-1/2 lg:right-[35.5%] lg:-mr-[122px] z-20 flex items-center justify-center w-[220px] h-[220px] sm:w-[244px] sm:h-[244px] rounded-full bg-[#fefff2] shadow-2xl shrink-0">
-            <div className="w-[206px] h-[206px] sm:w-[230px] sm:h-[230px] rounded-full border border-dashed border-[#1e3f40] flex flex-col items-center justify-center text-center px-4">
-              <span className="font-display text-xs sm:text-sm uppercase tracking-[0.15em] text-[#1e3f40]">
-                {rooms.spotlight.circleTop}
-              </span>
-              <span className="font-display text-4xl sm:text-5xl font-semibold text-[#1e3f40] my-2">
-                {rooms.spotlight.circleMain}
-              </span>
-              <span className="font-display text-xs sm:text-sm uppercase tracking-[0.14em] text-[#245748] whitespace-pre-line leading-snug">
-                {rooms.spotlight.circleBottom}
-              </span>
+        {/* Asymmetric Spotlight Strip Joined Seamless + Circular Dashed Badge Centered On Top */}
+        <div
+          data-aos="fade-up"
+          className={`relative  ${
+            isStandalonePage ? "mb-8 lg:mb-14" : "my-8 lg:my-14"
+          }`}
+        >
+          <div className="flex flex-col lg:flex-row items-stretch gap-1 rounded-[12px] overflow-hidden shadow-xl">
+            {/* Left / Top Wide Bedroom-to-Pool Image */}
+            <div className="w-full lg:w-[64%] relative aspect-[16/10] overflow-hidden">
+              <Image
+                src={rooms.spotlight.leftImage}
+                alt={rooms.spotlight.leftAlt}
+                fill
+                className="object-cover object-center"
+                sizes="(max-width: 1024px) 100vw, 60vw"
+              />
+            </div>
+
+            {/* Right / Bottom Poolside Lounge Image Joined Flush */}
+            <div className="w-full lg:w-[36%] relative aspect-[16/10] lg:aspect-auto lg:h-auto overflow-hidden">
+              <Image
+                src={rooms.spotlight.rightImage}
+                alt={rooms.spotlight.rightAlt}
+                fill
+                className="object-cover object-center"
+                sizes="(max-width: 1024px) 100vw, 36vw"
+              />
             </div>
           </div>
 
-          {/* Right Portrait Poolside Lounge Image */}
-          <div className="w-full lg:w-[35.5%] relative aspect-[4/5] lg:aspect-auto lg:h-auto rounded-[12px] overflow-hidden shadow-xl">
-            <Image
-              src={rooms.spotlight.rightImage}
-              alt={rooms.spotlight.rightAlt}
-              fill
-              className="object-cover object-center"
-              sizes="(max-width: 1024px) 100vw, 32vw"
-            />
+          {/* Center Circular Dashed Badge Overlapping Seam Between Joined Images */}
+          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 lg:left-auto lg:right-[36%] lg:translate-x-1/2 z-20 flex items-center justify-center w-[176px] h-[176px] sm:w-[216px] sm:h-[216px] lg:w-[244px] lg:h-[244px] rounded-full bg-[#fefff2] shadow-2xl">
+            <div className="w-[162px] h-[162px] sm:w-[202px] sm:h-[202px] lg:w-[230px] lg:h-[230px] rounded-full border border-dashed border-[#1e3f40] flex flex-col items-center justify-center text-center px-3 sm:px-4">
+              <span className="font-display text-[10px] sm:text-xs lg:text-sm uppercase tracking-[0.14em] text-[#1e3f40]">
+                {rooms.spotlight.circleTop}
+              </span>
+              <span className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#1e3f40] my-1 sm:my-2">
+                {rooms.spotlight.circleMain}
+              </span>
+              <span className="font-display text-[10px] sm:text-xs lg:text-sm uppercase tracking-[0.13em] text-[#245748] whitespace-pre-line leading-snug">
+                {rooms.spotlight.circleBottom}
+              </span>
+            </div>
           </div>
         </div>
 
@@ -131,7 +133,7 @@ export default function Rooms({ isStandalonePage = false }: RoomsProps) {
         </div>
 
         {!isStandalonePage && (
-          <div className="mt-10 flex justify-center">
+          <div className="mt-10 mb-10 lg:mb-0 flex justify-center">
             <Link
               href="/rooms"
               className="inline-flex items-center gap-2 rounded-full border border-[#1e3f40] text-[#1e3f40] hover:bg-[#1e3f40] hover:text-white px-6 py-2.5 text-xs font-display uppercase tracking-[0.2em] transition-colors"
@@ -144,7 +146,7 @@ export default function Rooms({ isStandalonePage = false }: RoomsProps) {
       </div>
 
 
-      <div className="container max-w-5xl mx-auto px-4 sm:px-8 lg:px-12 pt-20 pb-20 lg:pb-24">
+      <div className="container max-w-5xl mx-auto px-4 sm:px-8 lg:px-12 pt-30 pb-20 lg:pb-30 hidden lg:block">
         <div className=" mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-0 items-center">
           {/* Quadrant 1: Top-Left Arched Couple Bedroom Photo */}
           <div data-aos="fade-right" className="w-full">
@@ -264,7 +266,7 @@ export default function Rooms({ isStandalonePage = false }: RoomsProps) {
                 <button
                   type="button"
                   onClick={() => openBookingModal(room.name)}
-                  className="rounded-full bg-[#1e3f40] hover:bg-[#245748] text-white px-5 py-2 font-display text-sm uppercase tracking-wider transition-all duration-300 hover:scale-105 cursor-pointer shadow-sm"
+                  className="rounded-lg bg-[#1e3f40] hover:bg-[#245748] text-white px-5 py-2 font-display text-sm uppercase tracking-wider transition-all duration-300 hover:scale-105 cursor-pointer shadow-sm"
                 >
                   Book Villa
                 </button>
@@ -279,7 +281,7 @@ export default function Rooms({ isStandalonePage = false }: RoomsProps) {
                 {room.features.map((feat) => (
                   <span
                     key={feat}
-                    className="inline-flex items-center gap-1 rounded-full border border-[#dbdcd3] bg-white px-3 py-1 text-[11px] font-medium text-[#1e3f40]"
+                    className="inline-flex items-center gap-1 rounded-full border border-[#dbdcd3] bg-white px-3 py-1 text-[11px] max-w-xs font-medium text-[#1e3f40]"
                   >
                     <Check className="h-3 w-3 text-[#245748]" />
                     <span>{feat}</span>

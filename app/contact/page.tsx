@@ -16,8 +16,6 @@ export default function ContactPage() {
     <>
       <PageBanner
         title={banner.title}
-        subtitle={banner.subtitle}
-        breadcrumb={banner.breadcrumb}
         image={banner.image}
         alt={banner.alt}
       />

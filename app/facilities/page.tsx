@@ -18,8 +18,6 @@ export default function FacilitiesPage() {
     <>
       <PageBanner
         title={banner.title}
-        subtitle={banner.subtitle}
-        breadcrumb={banner.breadcrumb}
         image={banner.image}
         alt={banner.alt}
       />
@@ -70,7 +68,7 @@ export default function FacilitiesPage() {
         </div>
       </section>
 
-      <Facilities isStandalonePage={true} />
+      <Facilities />
     </>
   );
 }

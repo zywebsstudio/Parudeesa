@@ -2,15 +2,9 @@
 
 import React from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { siteData, openBookingModal } from "@/data/siteData";
 
-interface FacilitiesProps {
-  isStandalonePage?: boolean;
-}
-
-export default function Facilities({ isStandalonePage = false }: FacilitiesProps) {
+export default function Facilities() {
   const { facilities, stayDetails } = siteData;
 
   return (
@@ -30,13 +24,13 @@ export default function Facilities({ isStandalonePage = false }: FacilitiesProps
         </div>
 
         {/* 4 Portrait Facility Cards */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5 lg:gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-3.5 sm:gap-5 lg:gap-6">
           {facilities.items.map((item, idx) => (
             <div
               key={item.id}
               data-aos="fade-up"
               data-aos-delay={idx * 90}
-              className="group relative aspect-[3/4] overflow-hidden rounded-xl bg-[#f7f4e9] shadow-md"
+              className="group relative aspect-[2/2] lg:aspect-[3/4] overflow-hidden rounded-xl bg-[#f7f4e9] shadow-md"
             >
               <Image
                 src={item.image}
@@ -68,15 +62,6 @@ export default function Facilities({ isStandalonePage = false }: FacilitiesProps
             Included With Every Stay: {stayDetails.inclusions.join(" • ")}
           </p>
           <div className="flex items-center gap-5 shrink-0">
-            {!isStandalonePage && (
-              <Link
-                href="/facilities"
-                className="inline-flex items-center gap-1 font-display text-sm uppercase tracking-[0.18em] text-[#245748] hover:text-[#1e3f40]"
-              >
-                <span>View All Facilities</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            )}
             <button
               type="button"
               onClick={() => openBookingModal()}

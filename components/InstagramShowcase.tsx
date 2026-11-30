@@ -12,7 +12,7 @@ export default function InstagramShowcase() {
   return (
     <section
       id="insta"
-      className="relative bg-[#fefff2] pt-10 sm:pt-14 pb-24 sm:pb-28 overflow-hidden"
+      className="relative bg-[#fefff2] pt-0 sm:pt-14 pb-24 sm:pb-28 overflow-hidden"
     >
       <div className="container mx-auto px-4 sm:px-8 lg:px-12">
         <div className="flex flex-col lg:flex-row items-center lg:items-end justify-between gap-8 lg:gap-12">

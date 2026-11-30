@@ -283,7 +283,7 @@ export default function Testimonials() {
           {/* Right Hospitality Story */}
           <div
             data-aos="fade-left"
-            className="lg:col-span-4 text-center lg:text-left"
+            className="lg:col-span-4 text-center lg:text-left hidden lg:block"
           >
             <p className="font-display text-sm uppercase tracking-[0.2em] text-[#1e3f40]">
               {hospitality.badge}

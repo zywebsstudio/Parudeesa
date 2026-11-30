@@ -16,8 +16,6 @@ export default function GalleryPage() {
     <>
       <PageBanner
         title={banner.title}
-        subtitle={banner.subtitle}
-        breadcrumb={banner.breadcrumb}
         image={banner.image}
         alt={banner.alt}
       />
