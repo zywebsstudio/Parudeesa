@@ -4,9 +4,25 @@ import ContactPageClient from "@/components/ContactPageClient";
 import { siteData } from "@/data/siteData";
 
 export const metadata: Metadata = {
-  title: "Contact Us",
+  title: "Contact & Direct Booking | Parudeesa Vaduvanchal, Wayanad",
   description:
-    "Contact Parudeesa Plantation Pool Villa in Vaduvanchal, Wayanad — WhatsApp, Instagram, phone (+91 70251 91179), email, booking enquiry form, and location map.",
+    "Book Parudeesa Plantation Pool Villa directly in Vaduvanchal, Wayanad. Call or WhatsApp +91 70251 91179, email parudeesaplantationpoolvillas@gmail.com, check Google Maps location, or submit an enquiry.",
+  keywords: [
+    "Contact Parudeesa",
+    "Parudeesa Phone Number",
+    "Parudeesa Booking WhatsApp",
+    "Parudeesa Plantation Location Vaduvanchal",
+    "Wayanad Pool Villa Direct Booking",
+  ],
+  alternates: {
+    canonical: "/contact",
+  },
+  openGraph: {
+    title: "Contact & Booking | Parudeesa Plantation Pool Villa Wayanad",
+    description:
+      "Reach Parudeesa in Vaduvanchal, Wayanad via WhatsApp (+91 70251 91179), phone, Instagram, or direct enquiry form.",
+    images: [siteData.pageBanners.contact.image],
+  },
 };
 
 export default function ContactPage() {

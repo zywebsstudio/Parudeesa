@@ -5,9 +5,25 @@ import Facilities from "@/components/Facilities";
 import { siteData } from "@/data/siteData";
 
 export const metadata: Metadata = {
-  title: "Facilities & Amenities",
+  title: "Resort Facilities, Sky Deck & Infinity Pools | Parudeesa Wayanad",
   description:
-    "Private infinity plunge pools, elevated sky deck, indoor games, complimentary breakfast, welcome drink, evening tea & snacks, Wi-Fi, and parking at Parudeesa Wayanad.",
+    "Explore facilities at Parudeesa Plantation Pool Villa, Vaduvanchal — private infinity plunge pools, elevated sky deck, indoor games, complimentary breakfast, evening tea & snacks, Wi-Fi, and estate parking.",
+  keywords: [
+    "Parudeesa Facilities",
+    "Private Infinity Pool Villa Wayanad",
+    "Sky Deck Resort Vaduvanchal",
+    "Wayanad Villa with Indoor Games",
+    "Couple Resort Amenities Wayanad",
+  ],
+  alternates: {
+    canonical: "/facilities",
+  },
+  openGraph: {
+    title: "Facilities & Sky Deck | Parudeesa Plantation Pool Villa Wayanad",
+    description:
+      "Private infinity pools, elevated sky deck, indoor games, complimentary breakfast, and warm plantation comforts in Wayanad.",
+    images: [siteData.pageBanners.facilities.image],
+  },
 };
 
 export default function FacilitiesPage() {

@@ -25,7 +25,7 @@ export default function About() {
       <h2
         className={`font-display font-normal uppercase tracking-wide text-[#1e3f40] ${
           isMobile
-            ? "text-[1.95rem] sm:text-4xl leading-[1.08] mt-0.5"
+            ? "text-3xl sm:text-4xl leading-[1.08] mt-0.5"
             : "text-4xl xl:text-[2.65rem] leading-[1.02] mt-1"
         }`}
       >
@@ -79,7 +79,7 @@ export default function About() {
   return (
     <section id="about" className="relative bg-[#fefff2] overflow-hidden">
       {/* 1A. MOBILE FLOW (< lg): Sketch 1 -> About Card -> Jeep Sketch 2 */}
-      <div className="block lg:hidden relative w-full bg-[#fefff2] pt-2 pb-2 overflow-hidden">
+      <div className="block lg:hidden relative w-full bg-[#fefff2] pt-0 -mt-2 lg:mt-0 pb-0 overflow-hidden">
         {/* 1. First Image: Cottage Sketch (abtleft1.png) */}
         <div
           data-aos="fade-up"
@@ -96,7 +96,7 @@ export default function About() {
         </div>
 
         {/* 2. About Text Card */}
-        <div className="px-4 sm:px-6 -mt-4 relative z-10">
+        <div className="px-0 sm:px-6 -mt-4 relative z-10">
           <div
             data-aos="fade-up"
             className="w-full bg-[#fefff2]/95   rounded-lg px-5 py-7 sm:px-8 sm:py-8 text-left"
@@ -108,7 +108,7 @@ export default function About() {
         {/* 3. Jeep Sketch After Card (abtleft2.png) */}
         <div
           data-aos="fade-up"
-          className="relative w-full aspect-[1691/1120] -mt-14 bg-[#fefff2] pointer-events-none overflow-hidden"
+          className="relative w-full aspect-[1691/1150] -mt-16 bg-[#fefff2] pointer-events-none overflow-hidden"
         >
           <Image
             src={about.sketchBottomImage}
@@ -163,7 +163,7 @@ export default function About() {
       </div>
 
       {/* 2. ORGANIC CURVED-TOP PHOTO + E XPLORE / NJOY / XPERIENCE + SAGE FILTER BAR + JEEP SKETCH BELOW */}
-      <div className="relative w-full pt-0 lg:pt-0 pb-10 lg:pb-16">
+      <div className="relative w-full pt-0 lg:pt-0 pb-10 lg:pb-10">
         <div className="flex flex-col lg:flex-row items-start">
           {/* Left Flush-Left Photo with Top Cream Wave Cutout (~46%, desktop) */}
           <div
@@ -216,7 +216,7 @@ export default function About() {
                   </div>
                 </div>
 
-                <p className="text-xs sm:text-[13px] text-[#333333] leading-[1.68] sm:max-w-[54%] text-center sm:text-left">
+                <p className="text-[12px] max-w-xs sm:text-[13px] text-[#333333] leading-[1.68] sm:max-w-[54%] text-center sm:text-left">
                   {about.explore.description}
                 </p>
               </div>

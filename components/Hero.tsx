@@ -10,7 +10,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative h-[82svh] min-h-[540px] max-h-[680px] md:h-screen md:min-h-[100svh] md:max-h-none w-full overflow-hidden bg-[#101c1b]"
+      className="relative h-[88svh] min-h-[540px] max-h-[680px] md:h-screen md:min-h-[100svh] md:max-h-none w-full overflow-hidden bg-[#101c1b]"
     >
       {/* Background Banner Image (Desktop + Mobile Portrait) */}
       <div className="absolute inset-0 z-0">
@@ -43,7 +43,7 @@ export default function Hero() {
       </div>
 
       {/* Bottom-Centered Editorial Caption Composition */}
-      <div className="banner-caption-for z-20 container mx-auto px-4 sm:px-8 lg:px-12 pb-8 sm:pb-10 lg:pb-12">
+      <div className="banner-caption-for z-20 container mx-auto px-4 sm:px-8 lg:px-12 pb-8 sm:pb-10 lg:pb-14">
         <div
           data-aos="fade-up"
           data-aos-duration="900"

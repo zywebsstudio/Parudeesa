@@ -68,10 +68,10 @@ export default function Header() {
       } ${
         isScrolled
           ? "bg-white/95 backdrop-blur-md shadow-[0_6px_28px_rgba(30,63,64,0.09)] border-b border-[#dbdcd3]/70 py-2.5 sm:py-3"
-          : "bg-gradient-to-b from-black/60 via-black/25 to-transparent py-3.5 sm:py-5"
+          : "bg-gradient-to-b from-black/60 via-black/25 to-transparent py-6 sm:py-6"
       }`}
     >
-      <div className="container mx-auto px-4 sm:px-8 lg:px-12">
+      <div className="container mx-auto pl-5 pr-4  sm:px-8 lg:px-12 ">
         <div className="flex items-center justify-between gap-4">
           {/* LEFT: Seamless Floating Parudeesa Emblem + Wordmark Lockup */}
           <Link
@@ -79,38 +79,18 @@ export default function Header() {
             className="flex items-center gap-1.5 sm:gap-2.5 group shrink-0"
             aria-label={brand.fullName}
           >
-            <div className="bg-white px-2.5 h-8 lg:h-9 flex items-center justify-center rounded-sm">
+            <div className="bg-white px-3 lg:px-5 h-9 lg:h-14 border border-black/10  flex items-center justify-center rounded-md">
             <Image
               src={brand.logo}
               alt={brand.fullName}
               width={44}
               height={70}
               priority
-              className={`h-5 sm:h-6 w-auto object-contain  transition-all duration-300 group-hover:scale-105 ${
-                isScrolled ? "" : "logo-emblem-light"
-              }`}
+              className="h-6 sm:h-8 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
             />
             </div>
 
-            <div className="flex flex-col items-start justify-center leading-none">
-              <Image
-                src={brand.logoText}
-                alt={brand.name}
-                width={130}
-                height={45}
-                priority
-                className={`h-6 sm:h-7 w-16 lg:w-20 object-cover transition-all duration-300 ${
-                  isScrolled ? "logo-text-dark" : "drop-shadow-sm"
-                }`}
-              />
-              <span
-                className={`text-[5px] sm:text-[7px] uppercase tracking-[0.24em] font-medium mt-0.5 transition-colors duration-300 ${
-                  isScrolled ? "text-[#245748]" : "text-white/85 drop-shadow-xs"
-                }`}
-              >
-                Plantation Pool Villa
-              </span>
-            </div>
+            
           </Link>
 
           {/* CENTER: Desktop Navigation (Home, Rooms, Gallery, Facility, Contact Us) */}
@@ -143,7 +123,7 @@ export default function Header() {
             <button
               type="button"
               onClick={() => openBookingModal()}
-              className={`inline-flex items-center justify-center rounded-xl px-4 sm:px-6 py-2 sm:py-2.5 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] transition-all duration-300 cursor-pointer shadow-md hover:scale-105 active:scale-95 ${
+              className={`inline-flex items-center justify-center rounded-md lg:rounded-xl px-4 sm:px-6 min-h-8.5 py-2 sm:py-2.5 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] transition-all duration-300 cursor-pointer shadow-md hover:scale-105 active:scale-95 ${
                 isScrolled
                   ? "bg-[#1e3f40] text-white hover:bg-[#245748]"
                   : "bg-[#1e3f40] text-white border border-white/25 hover:bg-[#245748]"

@@ -148,7 +148,7 @@ export default function BookingModal() {
         </button>
 
         {/* Premium Dark Forest Single-Form Card with Sweeping Bottom-Right Corner */}
-        <div className="w-full max-h-[100vh] overflow-y-auto bg-[#163d34] text-white rounded-tl-md rounded-tr-[28px] rounded-bl-md rounded-br-[52px] sm:rounded-br-[64px] px-6 py-7 sm:px-8 sm:py-8 shadow-2xl border border-white/10">
+        <div className="w-full min-h-[60svh] max-h-[100vh] overflow-y-auto bg-[#163d34] text-white rounded-tl-md rounded-tr-[28px] rounded-bl-md rounded-br-[52px] sm:rounded-br-[64px] px-6 py-7 sm:px-8 sm:py-8 shadow-2xl border border-white/10">
           {submitted ? (
             <div className="py-10 text-center flex flex-col items-center">
               <div className="flex h-14 w-14 items-center justify-center rounded-full bg-white/15 text-[#eaf4e5] mb-4">

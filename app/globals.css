@@ -207,16 +207,6 @@
   filter: invert(1) brightness(0.15);
 }
 
-/* Keep green emblem on dark hero with a subtle luminous halo (no box, no invert) */
-.logo-emblem-hero {
-  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.55)) drop-shadow(0 1px 3px rgba(0, 0, 0, 0.28));
-}
-
-/* Keep green emblem on dark hero with a subtle luminous halo (no box, no invert) */
-.logo-emblem-hero {
-  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.55)) drop-shadow(0 1px 3px rgba(0, 0, 0, 0.28));
-}
-
 /* Blend light pencil/watercolor sketch paper seamlessly onto #fefff2 canvas */
 .sketch-blend {
   mix-blend-mode: multiply;

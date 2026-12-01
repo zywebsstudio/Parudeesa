@@ -25,12 +25,12 @@ export default function Rooms({ isStandalonePage = false }: RoomsProps) {
         {!isStandalonePage && (
           <div
             data-aos="fade-up"
-            className="text-center max-w-4xl mx-auto mb-12 sm:mb-14"
+            className="text-center max-w-4xl mx-auto mb-8 sm:mb-14"
           >
             <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl uppercase tracking-wide text-[#1e3f40] mt-1 mb-4">
               {rooms.heading}
             </h2>
-            <p className="text-xs sm:text-sm text-[#212121]/85 leading-relaxed">
+            <p className="text-[11px] sm:text-xs text-[#212121]/85 leading-relaxed max-w-2xl mx-auto">
               {rooms.description}
             </p>
           </div>
@@ -215,7 +215,7 @@ export default function Rooms({ isStandalonePage = false }: RoomsProps) {
 
 
 <div className="container mx-auto px-4 sm:px-8 lg:px-12">
-       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 mb-16 lg:mb-20">
+       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 mb-0 lg:mb-20">
           {rooms.items.map((room, index) => (
             <div
               key={room.id}

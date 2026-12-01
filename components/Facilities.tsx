@@ -8,11 +8,11 @@ export default function Facilities() {
   const { facilities, stayDetails } = siteData;
 
   return (
-    <section id="facilities" className="relative bg-[#fefff2] pt-14 sm:pt-20 overflow-hidden">
+    <section id="facilities" className="relative bg-[#fefff2] pt-16 sm:pt-14 overflow-hidden">
       <div className="container mx-auto px-4 sm:px-8 lg:px-12 relative z-10">
         {/* Section Header */}
-        <div data-aos="fade-up" className="text-center max-w-2xl mx-auto mb-10">
-          <p className="font-display text-sm sm:text-base uppercase tracking-[0.22em] text-[#245748]">
+        <div data-aos="fade-up" className="text-center max-w-2xl mx-auto mb-8 lg:mb-10">
+          <p className="font-display text-xs sm:text-base uppercase tracking-[0.22em] text-[#245748]">
             {facilities.label}
           </p>
           <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl uppercase tracking-wide text-[#1e3f40] mt-1">

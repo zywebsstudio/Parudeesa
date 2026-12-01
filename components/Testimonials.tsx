@@ -20,7 +20,7 @@ export default function Testimonials() {
   return (
     <section
       id="testimonials"
-      className="relative bg-[#fefff2] pt-16 sm:pt-24 pb-16 sm:pb-20 overflow-hidden border-t border-[#dbdcd3]/70"
+      className="relative bg-[#fefff2] pt-0 sm:pt-10 pb-6 sm:pb-20 overflow-hidden "
     >
       <div className="container mx-auto px-4 sm:px-8 lg:px-12 relative z-10">
         {/* TOP ROW: Left Moments + Reviews & Right Dark Green Rating Card */}
@@ -36,7 +36,7 @@ export default function Testimonials() {
               </p>
               <h2
                 data-aos="fade-up"
-                className="font-display text-2xl sm:text-3xl lg:text-[2rem] uppercase tracking-wide text-[#245748] leading-tight text-center lg:text-left mt-1 mb-6"
+                className="font-display text-2xl sm:text-3xl lg:text-[2.5rem] uppercase tracking-wide text-[#245748] leading-tight text-center lg:text-left mt-1 mb-6"
               >
                 {heading}
               </h2>
@@ -86,7 +86,7 @@ export default function Testimonials() {
             {/* Guest Written Testimonials Slider */}
             <div data-aos="fade-up" className="relative">
               <div className="flex items-center justify-between mb-4">
-                <h3 className="font-display text-lg sm:text-xl uppercase tracking-wider text-[#1e3f40]">
+                <h3 className="font-display text-xl sm:text-xl uppercase tracking-wider text-[#1e3f40]">
                   Guest Reviews
                 </h3>
                 <div className="flex items-center gap-2">
@@ -236,7 +236,7 @@ export default function Testimonials() {
         </div>
 
         {/* BOTTOM ROW: Hospitality & Circular Check-In/Check-Out Info Box */}
-        <div className="mt-16 sm:mt-20 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <div className="mt-8 sm:mt-20 grid grid-cols-1 lg:grid-cols-12 gap-0 lg:gap-10 items-center">
           {/* Left Dining / Suite Photo + Overlapping Copy + Circular Info Box */}
           <div
             data-aos="fade-right"
@@ -252,7 +252,7 @@ export default function Testimonials() {
               />
             </div>
 
-            <div className="w-full sm:w-[46%] sm:-ml-12 mt-6 sm:mt-0 relative z-10 flex flex-col items-center sm:items-end">
+            <div className="w-full sm:w-[46%] sm:-ml-12 mt-5 sm:mt-0 relative z-10 flex flex-col items-center sm:items-end">
               <div className="rounded-2xl bg-[#fefff2]/95 border border-[#dbdcd3] p-5 shadow-md mb-5 text-center sm:text-left">
                 <p className="text-xs sm:text-sm text-[#212121]/85 leading-relaxed">
                   {hospitality.photoCaption}

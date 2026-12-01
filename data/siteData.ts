@@ -1,3 +1,9 @@
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL || "https://www.parudeesaplantation.com"
+).replace(/\/+$/, "");
+
+
+
 export interface VillaRoom {
   id: string;
   name: string;
@@ -17,6 +23,14 @@ export interface GalleryItem {
   category: "Pool Villas" | "Interiors" | "Sky Deck & Nature" | "Amenities";
   image: string;
   alt: string;
+}
+
+export interface GalleryVideo {
+  id: number;
+  title: string;
+  category: string;
+  duration: string;
+  src: string;
 }
 
 export interface InclusionTabItem {
@@ -164,7 +178,7 @@ export const siteData = {
     desktopImage:
       "/imgs/desktophero.png",
     mobileImage:
-      "/imgs/parudeesa-golden-hour-poolside-sitout-wayanad.jpeg",
+      "/imgs/mobhero.png",
     alt: "Parudeesa Aesthetic Plantation Pool Villa in Vaduvanchal, Wayanad",
   },
 
@@ -204,7 +218,7 @@ export const siteData = {
           name: "Welcome Drink",
           shortLabel: "Welcome\nDrink",
           image:
-            "/imgs/parudeesa-golden-hour-poolside-sitout-wayanad.jpeg",
+            "/imgs/parudeesa-villa-suite-walkthrough-pool-view-wayanad.jpeg",
           alt: "Golden hour poolside sit-out veranda at Parudeesa aesthetic villa Wayanad",
         },
         {
@@ -281,7 +295,7 @@ export const siteData = {
         description:
           "Our signature gabled plantation cottage opening directly onto an elevated blue-tiled private plunge pool, framed by palms and fresh mountain air.",
         image:
-          "/imgs/parudeesa-plantation-dining-veranda-resort-wayanad.jpeg",
+          "/imgs/parudeesa-plantation-pool-villa-vaduvanchal-resort-wayanad.jpeg",
         alt: "Parudeesa aesthetic plantation private pool villa in Vaduvanchal, Wayanad",
         poolHighlight: "Private Infinity Plunge Pool",
         features: [
@@ -393,13 +407,69 @@ export const siteData = {
     categories: [
       "All",
       "Pool Villas",
+       "Videos",
       "Interiors",
       "Sky Deck & Nature",
       "Amenities",
+     
     ] as const,
-    items: [
+    videos: [
+
+      {
+        id: 7,
+        title: "Misty Vaduvanchal Valley & Hills",
+        category: "Sky Deck & Nature",
+        duration: "0:30",
+        src: "/videos/7.mp4",
+      },
+      
+      {
+        id: 2,
+        title: "Poolside Sit-Out & French Grid Doors",
+        category: "Pool Villas",
+        duration: "0:16",
+        src: "/videos/2.mp4",
+      },
+      {
+        id: 3,
+        title: "Private Infinity Pool & Misty View",
+        category: "Pool Villas",
+        duration: "0:08",
+        src: "/videos/3.mp4",
+      },
+      {
+        id: 4,
+        title: "Aesthetic Cottage Suite Walkthrough",
+        category: "Interiors",
+        duration: "0:37",
+        src: "/videos/4.mp4",
+      },
+      {
+        id: 5,
+        title: "Plantation Dining Veranda",
+        category: "Amenities",
+        duration: "0:26",
+        src: "/videos/5.mp4",
+      },
       {
         id: 1,
+        title: "Plantation Trail & Lush Greenery",
+        category: "Sky Deck & Nature",
+        duration: "0:55",
+        src: "/videos/1.mp4",
+      },
+      {
+        id: 6,
+        title: "Aerial Drone View Over Estate & Mist",
+        category: "Sky Deck & Nature",
+        duration: "0:45",
+        src: "/videos/6.mp4",
+      },
+      
+    ] as GalleryVideo[],
+    items: [
+      {
+        id: 5,
         title: "Twin Private Pool Villas in Tea Garden",
         category: "Pool Villas",
         image:
@@ -431,7 +501,7 @@ export const siteData = {
         alt: "Aesthetic villa bedroom opening directly to private pool in Wayanad",
       },
       {
-        id: 5,
+        id: 1,
         title: "Warm Couple Suite & Mosaic Flooring",
         category: "Interiors",
         image:
@@ -579,7 +649,7 @@ export const siteData = {
 
   testimonials: {
     label: "GUEST VOICES",
-    heading: "Hear What Our Guests Say About Their Parudeesa Moments",
+    heading: "Hear What Our Guests Say",
     storyCards: [
       {
         id: "story-1",

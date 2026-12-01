@@ -17,7 +17,7 @@ export default function PageBanner({
   return (
     <section className="relative w-full overflow-hidden">
       {/* Full-Bleed Clear Top Banner With Single Centered Heading */}
-      <div className="relative h-[46vh] min-h-[300px] sm:h-[54vh] max-h-[500px] w-full bg-[#101c1b] flex items-center justify-center">
+      <div className="relative h-[10vh] min-h-[250px] sm:h-[54vh] max-h-[500px] w-full bg-[#101c1b] flex items-center justify-center">
         <Image
           src={image}
           alt={alt}
