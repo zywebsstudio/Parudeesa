@@ -10,11 +10,11 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative h-[88svh] min-h-[540px] max-h-[680px] md:h-screen md:min-h-[100svh] md:max-h-none w-full overflow-hidden bg-[#101c1b]"
+      className="relative h-[91svh] min-h-[540px] max-h-[680px] md:h-screen md:min-h-[100svh] md:max-h-none w-full  rounded-b-xl lg:rounded-b-2xl overflow-hidden bg-[#101c1b]"
     >
       {/* Background Banner Image (Desktop + Mobile Portrait) */}
       <div className="absolute inset-0 z-0">
-        <div className="hidden md:block relative w-full h-full">
+        <div className="hidden md:block relative w-full h-full ">
           <Image
             src={desktopImage}
             alt={alt}

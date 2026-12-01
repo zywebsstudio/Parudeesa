@@ -142,14 +142,14 @@ export default function About() {
           {/* Center Structured Ivory Editorial Card Overlapping Softly (~26%) */}
           <div
             data-aos="zoom-in"
-            className="w-[27%] xl:w-[26%] -ml-10 xl:-ml-14 relative z-20 bg-[#fefff2]/95  rounded-md px-6 xl:px-8 py-7 xl:py-9 text-left"
+            className="w-[27%] xl:w-[30%] -ml-10 xl:-ml-16 relative z-20 bg-[#fefff2]/95  rounded-md px-6 xl:px-8 py-7 xl:py-9 text-left"
           >
             {renderEditorialCopy(false)}
           </div>
 
           {/* Right Flush Villa Photo Block (~35%) */}
-          <div data-aos="fade-left" className="w-[35%] shrink-0">
-            <div className="relative h-[460px] xl:h-[510px] w-full overflow-hidden">
+          <div data-aos="fade-left" className="w-[36%] shrink-0">
+            <div className="relative h-[460px] xl:h-[580px] -mt-20 w-full overflow-hidden rounded-r-2xl">
               <Image
                 src={about.rightImage}
                 alt={about.rightAlt}
@@ -157,6 +157,7 @@ export default function About() {
                 className="object-cover object-center"
                 sizes="36vw"
               />
+              <div className="pointer-events-none absolute inset-0 sketch-veil-bottom" />
             </div>
           </div>
         </div>

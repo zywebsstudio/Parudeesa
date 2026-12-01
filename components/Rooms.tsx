@@ -136,7 +136,7 @@ export default function Rooms({ isStandalonePage = false }: RoomsProps) {
           <div className="mt-10 mb-10 lg:mb-0 flex justify-center">
             <Link
               href="/rooms"
-              className="inline-flex items-center gap-2 rounded-full border border-[#1e3f40] text-[#1e3f40] hover:bg-[#1e3f40] hover:text-white px-6 py-2.5 text-xs font-display uppercase tracking-[0.2em] transition-colors"
+              className="inline-flex items-center gap-2 rounded-lg border border-[#1e3f40] text-[#1e3f40] hover:bg-[#1e3f40] hover:text-white px-6 py-2.5 text-xs font-display uppercase tracking-[0.2em] transition-colors"
             >
               <span>Explore Rooms &amp; Policies</span>
               <ArrowRight className="w-3.5 h-3.5" />
